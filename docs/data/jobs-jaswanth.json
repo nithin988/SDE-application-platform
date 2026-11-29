@@ -1,11 +1,12 @@
 {
   "profile": "jaswanth",
   "label": "Jaswanth \u2014 SDE 2 / Software Development Engineer II",
-  "generated_at": "2026-11-28T12:35:09.544283+00:00",
-  "total": 123,
+  "generated_at": "2026-11-29T12:48:16.697706+00:00",
+  "total": 124,
   "new_today": 0,
   "errors": [
-    "Nvidia: 429 Client Error: Too Many Requests for url: https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/NVIDIAExternalCareerSite/jobs"
+    "Nvidia: 429 Client Error: Too Many Requests for url: https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/NVIDIAExternalCareerSite/jobs",
+    "Mastercard: 429 Client Error: Too Many Requests for url: https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/jobs"
   ],
   "jobs": [
     {
@@ -297,20 +298,20 @@
       "is_new": false
     },
     {
-      "id": "jaswanth::Amazon::10596460",
-      "company": "Amazon",
-      "title": "Software Development Engineer II, Alexa Connectivity Devices",
-      "location": "Bengaluru, IND",
-      "url": "https://www.amazon.jobs/en/jobs/10596460/software-development-engineer-ii-alexa-connectivity-devices",
-      "first_seen": "2026-11-05",
-      "is_new": false
-    },
-    {
       "id": "jaswanth::Amazon::10596464",
       "company": "Amazon",
       "title": "Software Development Engineer II, Alexa Connectivity Devices",
       "location": "Bengaluru, IND",
       "url": "https://www.amazon.jobs/en/jobs/10596464/software-development-engineer-ii-alexa-connectivity-devices",
+      "first_seen": "2026-11-05",
+      "is_new": false
+    },
+    {
+      "id": "jaswanth::Amazon::10596460",
+      "company": "Amazon",
+      "title": "Software Development Engineer II, Alexa Connectivity Devices",
+      "location": "Bengaluru, IND",
+      "url": "https://www.amazon.jobs/en/jobs/10596460/software-development-engineer-ii-alexa-connectivity-devices",
       "first_seen": "2026-11-05",
       "is_new": false
     },
@@ -554,6 +555,15 @@
       "title": "Software Development Engineer II, Timehub Pay Extract",
       "location": "Hyderabad, IND",
       "url": "https://www.amazon.jobs/en/jobs/10562899/software-development-engineer-ii-timehub-pay-extract",
+      "first_seen": "2026-09-29",
+      "is_new": false
+    },
+    {
+      "id": "jaswanth::Amazon::10562604",
+      "company": "Amazon",
+      "title": "Software Development Engineer II, Unified Auth SDK",
+      "location": "Hyderabad, IND",
+      "url": "https://www.amazon.jobs/en/jobs/10562604/software-development-engineer-ii-unified-auth-sdk",
       "first_seen": "2026-09-29",
       "is_new": false
     },
@@ -1001,7 +1011,7 @@
     {
       "id": "jaswanth::Databricks::8829029002",
       "company": "Databricks",
-      "title": "Software Engineer, Infrastructure",
+      "title": "Software Engineer (Infrastructure)",
       "location": "Bengaluru, India",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8829029002",
       "first_seen": "2026-09-30",
