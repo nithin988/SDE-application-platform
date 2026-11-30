@@ -1,10 +1,11 @@
 {
   "profile": "jaswanth",
   "label": "Jaswanth \u2014 SDE 2 / Software Development Engineer II",
-  "generated_at": "2026-11-29T12:48:16.697706+00:00",
-  "total": 124,
+  "generated_at": "2026-11-30T14:44:09.189103+00:00",
+  "total": 118,
   "new_today": 0,
   "errors": [
+    "Salesforce: 429 Client Error: Too Many Requests for url: https://salesforce.wd12.myworkdayjobs.com/wday/cxs/salesforce/External_Career_Site/jobs",
     "Nvidia: 429 Client Error: Too Many Requests for url: https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/NVIDIAExternalCareerSite/jobs",
     "Mastercard: 429 Client Error: Too Many Requests for url: https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/jobs"
   ],
@@ -181,15 +182,6 @@
       "is_new": false
     },
     {
-      "id": "jaswanth::Amazon::10613545",
-      "company": "Amazon",
-      "title": "Software Development Engineer II",
-      "location": "Bengaluru, IND",
-      "url": "https://www.amazon.jobs/en/jobs/10613545/software-development-engineer-ii",
-      "first_seen": "2026-11-25",
-      "is_new": false
-    },
-    {
       "id": "jaswanth::Amazon::10553121",
       "company": "Amazon",
       "title": "Software Development Engineer II",
@@ -199,12 +191,12 @@
       "is_new": false
     },
     {
-      "id": "jaswanth::Amazon::10576171",
+      "id": "jaswanth::Amazon::10613545",
       "company": "Amazon",
       "title": "Software Development Engineer II",
-      "location": "Hyderabad, IND",
-      "url": "https://www.amazon.jobs/en/jobs/10576171/software-development-engineer-ii",
-      "first_seen": "2026-10-13",
+      "location": "Bengaluru, IND",
+      "url": "https://www.amazon.jobs/en/jobs/10613545/software-development-engineer-ii",
+      "first_seen": "2026-11-25",
       "is_new": false
     },
     {
@@ -433,15 +425,6 @@
       "is_new": false
     },
     {
-      "id": "jaswanth::Amazon::10609449",
-      "company": "Amazon",
-      "title": "Software Development Engineer II, Featured Merchant Algorithm",
-      "location": "Bengaluru, IND",
-      "url": "https://www.amazon.jobs/en/jobs/10609449/software-development-engineer-ii-featured-merchant-algorithm",
-      "first_seen": "2026-11-24",
-      "is_new": false
-    },
-    {
       "id": "jaswanth::Amazon::10611480",
       "company": "Amazon",
       "title": "Software Development Engineer II, Grocery In-store",
@@ -586,15 +569,6 @@
       "is_new": false
     },
     {
-      "id": "jaswanth::Amazon::10509821",
-      "company": "Amazon",
-      "title": "Software Development Engineer, AFT External Fulfillment",
-      "location": "Bengaluru, IND",
-      "url": "https://www.amazon.jobs/en/jobs/10509821/software-development-engineer-aft-external-fulfillment",
-      "first_seen": "2026-09-10",
-      "is_new": false
-    },
-    {
       "id": "jaswanth::Amazon::10589205",
       "company": "Amazon",
       "title": "Software Development Engineer, AFT External Fulfillment",
@@ -676,15 +650,6 @@
       "is_new": false
     },
     {
-      "id": "jaswanth::Amazon::10554323",
-      "company": "Amazon",
-      "title": "Software Development Engineer, Amazon",
-      "location": "Bengaluru, IND",
-      "url": "https://www.amazon.jobs/en/jobs/10554323/software-development-engineer-amazon",
-      "first_seen": "2026-09-21",
-      "is_new": false
-    },
-    {
       "id": "jaswanth::Amazon::10605712",
       "company": "Amazon",
       "title": "Software Development Engineer, Amazon Business India",
@@ -753,15 +718,6 @@
       "title": "Software Development Engineer, ESI",
       "location": "Hyderabad, IND",
       "url": "https://www.amazon.jobs/en/jobs/10601867/software-development-engineer-esi",
-      "first_seen": "2026-11-13",
-      "is_new": false
-    },
-    {
-      "id": "jaswanth::Amazon::10601866",
-      "company": "Amazon",
-      "title": "Software Development Engineer, ESI",
-      "location": "Hyderabad, IND",
-      "url": "https://www.amazon.jobs/en/jobs/10601866/software-development-engineer-esi",
       "first_seen": "2026-11-13",
       "is_new": false
     },
@@ -1033,15 +989,6 @@
       "location": "Bangalore, India",
       "url": "https://job-boards.greenhouse.io/gitlab/jobs/8916232002",
       "first_seen": "2026-10-28",
-      "is_new": false
-    },
-    {
-      "id": "jaswanth::Oracle::348217",
-      "company": "Oracle",
-      "title": "Platform Software Engineer 2",
-      "location": "India",
-      "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/348217",
-      "first_seen": "2026-10-27",
       "is_new": false
     },
     {
