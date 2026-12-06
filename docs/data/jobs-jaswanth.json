@@ -1,50 +1,13 @@
 {
   "profile": "jaswanth",
   "label": "Jaswanth \u2014 SDE 2 / Software Development Engineer II",
-  "generated_at": "2026-12-05T12:48:10.418518+00:00",
-  "total": 123,
-  "new_today": 4,
+  "generated_at": "2026-12-06T12:45:59.213299+00:00",
+  "total": 122,
+  "new_today": 0,
   "errors": [
-    "Nvidia: 429 Client Error: Too Many Requests for url: https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/NVIDIAExternalCareerSite/jobs",
     "Mastercard: 429 Client Error: Too Many Requests for url: https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/jobs"
   ],
   "jobs": [
-    {
-      "id": "jaswanth::Amazon::10621367",
-      "company": "Amazon",
-      "title": "Software Development Engineer - II, Sales Technology, Amazon Advertising",
-      "location": "Bengaluru, IND",
-      "url": "https://www.amazon.jobs/en/jobs/10621367/software-development-engineer-ii-sales-technology-amazon-advertising",
-      "first_seen": "2026-12-05",
-      "is_new": true
-    },
-    {
-      "id": "jaswanth::Amazon::10620731",
-      "company": "Amazon",
-      "title": "Software Development Engineer II, Amazon Business",
-      "location": "Hyderabad, IND",
-      "url": "https://www.amazon.jobs/en/jobs/10620731/software-development-engineer-ii-amazon-business",
-      "first_seen": "2026-12-05",
-      "is_new": true
-    },
-    {
-      "id": "jaswanth::Oracle::352779",
-      "company": "Oracle",
-      "title": "Application Software Engineer 2",
-      "location": "BENGALURU, KARNATAKA, India",
-      "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/352779",
-      "first_seen": "2026-12-05",
-      "is_new": true
-    },
-    {
-      "id": "jaswanth::Oracle::352783",
-      "company": "Oracle",
-      "title": "Application Software Engineer 2",
-      "location": "BENGALURU, KARNATAKA, India",
-      "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/352783",
-      "first_seen": "2026-12-05",
-      "is_new": true
-    },
     {
       "id": "jaswanth::Airbnb::8312713",
       "company": "Airbnb",
@@ -178,6 +141,15 @@
       "location": "Hyderabad, IND",
       "url": "https://www.amazon.jobs/en/jobs/3151212/software-development-engineer-ii",
       "first_seen": "2026-09-10",
+      "is_new": false
+    },
+    {
+      "id": "jaswanth::Amazon::10621367",
+      "company": "Amazon",
+      "title": "Software Development Engineer - II, Sales Technology, Amazon Advertising",
+      "location": "Bengaluru, IND",
+      "url": "https://www.amazon.jobs/en/jobs/10621367/software-development-engineer-ii-sales-technology-amazon-advertising",
+      "first_seen": "2026-12-05",
       "is_new": false
     },
     {
@@ -361,6 +333,15 @@
       "is_new": false
     },
     {
+      "id": "jaswanth::Amazon::10620731",
+      "company": "Amazon",
+      "title": "Software Development Engineer II, Amazon Business",
+      "location": "Hyderabad, IND",
+      "url": "https://www.amazon.jobs/en/jobs/10620731/software-development-engineer-ii-amazon-business",
+      "first_seen": "2026-12-05",
+      "is_new": false
+    },
+    {
       "id": "jaswanth::Amazon::10565718",
       "company": "Amazon",
       "title": "Software Development Engineer II, Amazon FinAuto - Travel & Events",
@@ -538,15 +519,6 @@
       "location": "Bengaluru, IND",
       "url": "https://www.amazon.jobs/en/jobs/10531789/software-development-engineer-ii-tfs",
       "first_seen": "2026-09-10",
-      "is_new": false
-    },
-    {
-      "id": "jaswanth::Amazon::10541335",
-      "company": "Amazon",
-      "title": "Software Development Engineer II, Tax Services",
-      "location": "Hyderabad, IND",
-      "url": "https://www.amazon.jobs/en/jobs/10541335/software-development-engineer-ii-tax-services",
-      "first_seen": "2026-09-15",
       "is_new": false
     },
     {
@@ -1006,6 +978,24 @@
       "location": "Bangalore, India",
       "url": "https://job-boards.greenhouse.io/gitlab/jobs/8916232002",
       "first_seen": "2026-10-28",
+      "is_new": false
+    },
+    {
+      "id": "jaswanth::Oracle::352779",
+      "company": "Oracle",
+      "title": "Application Software Engineer 2",
+      "location": "BENGALURU, KARNATAKA, India",
+      "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/352779",
+      "first_seen": "2026-12-05",
+      "is_new": false
+    },
+    {
+      "id": "jaswanth::Oracle::352783",
+      "company": "Oracle",
+      "title": "Application Software Engineer 2",
+      "location": "BENGALURU, KARNATAKA, India",
+      "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/352783",
+      "first_seen": "2026-12-05",
       "is_new": false
     },
     {
