@@ -1,10 +1,11 @@
 {
   "profile": "nithin",
   "label": "Nithin \u2014 SDE 1 (entry level, ~1 YOE)",
-  "generated_at": "2026-12-06T12:45:59.208390+00:00",
+  "generated_at": "2026-12-07T14:27:48.254758+00:00",
   "total": 4,
   "new_today": 0,
   "errors": [
+    "Nvidia: 429 Client Error: Too Many Requests for url: https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/NVIDIAExternalCareerSite/jobs",
     "Mastercard: 429 Client Error: Too Many Requests for url: https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/jobs"
   ],
   "jobs": [
@@ -36,12 +37,12 @@
       "is_new": false
     },
     {
-      "id": "nithin::Amazon::10432823",
-      "company": "Amazon",
-      "title": "Software Development Engineer I, FinOps FP&A",
-      "location": "Bengaluru, IND",
-      "url": "https://www.amazon.jobs/en/jobs/10432823/software-development-engineer-i-finops-fp-a",
-      "first_seen": "2026-09-10",
+      "id": "nithin::Stripe::8130876",
+      "company": "Stripe",
+      "title": "Software Engineer, New Grad",
+      "location": "Bangalore",
+      "url": "https://stripe.com/jobs/search?gh_jid=8130876",
+      "first_seen": "2026-10-28",
       "is_new": false
     }
   ]
