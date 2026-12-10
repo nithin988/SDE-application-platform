@@ -1,57 +1,29 @@
 {
   "profile": "jaswanth",
   "label": "Jaswanth \u2014 SDE 2 / Software Development Engineer II",
-  "generated_at": "2026-12-09T17:30:34.909062+00:00",
-  "total": 125,
-  "new_today": 5,
+  "generated_at": "2026-12-10T19:04:09.161351+00:00",
+  "total": 121,
+  "new_today": 2,
   "errors": [
-    "Nvidia: 429 Client Error: Too Many Requests for url: https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/NVIDIAExternalCareerSite/jobs",
-    "Mastercard: 429 Client Error: Too Many Requests for url: https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/jobs"
+    "Nvidia: 429 Client Error: Too Many Requests for url: https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/NVIDIAExternalCareerSite/jobs"
   ],
   "jobs": [
     {
-      "id": "jaswanth::Amazon::10624127",
-      "company": "Amazon",
-      "title": "Software Development Engineer",
-      "location": "Hyderabad, IND",
-      "url": "https://www.amazon.jobs/en/jobs/10624127/software-development-engineer",
-      "first_seen": "2026-12-09",
-      "is_new": true
-    },
-    {
-      "id": "jaswanth::Amazon::10609445",
-      "company": "Amazon",
-      "title": "Software Development Engineer II",
-      "location": "Bengaluru, IND",
-      "url": "https://www.amazon.jobs/en/jobs/10609445/software-development-engineer-ii",
-      "first_seen": "2026-12-09",
-      "is_new": true
-    },
-    {
-      "id": "jaswanth::Amazon::10623197",
-      "company": "Amazon",
-      "title": "Software Development Engineer II, Account Compliance Tech",
-      "location": "Bengaluru, IND",
-      "url": "https://www.amazon.jobs/en/jobs/10623197/software-development-engineer-ii-account-compliance-tech",
-      "first_seen": "2026-12-09",
-      "is_new": true
-    },
-    {
-      "id": "jaswanth::Amazon::10623362",
-      "company": "Amazon",
-      "title": "Software Development Engineer, Amazon",
-      "location": "Bengaluru, IND",
-      "url": "https://www.amazon.jobs/en/jobs/10623362/software-development-engineer-amazon",
-      "first_seen": "2026-12-09",
-      "is_new": true
-    },
-    {
-      "id": "jaswanth::Oracle::352964",
+      "id": "jaswanth::Oracle::352946",
       "company": "Oracle",
-      "title": "Software Engineer, Platform",
-      "location": "India",
-      "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/352964",
-      "first_seen": "2026-12-09",
+      "title": "Software Developer Engineer",
+      "location": "BENGALURU, KARNATAKA, India",
+      "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/352946",
+      "first_seen": "2026-12-10",
+      "is_new": true
+    },
+    {
+      "id": "jaswanth::Twilio::8003041",
+      "company": "Twilio",
+      "title": "Software Engineer (L2), Applied Search",
+      "location": "Remote - India",
+      "url": "https://job-boards.greenhouse.io/twilio/jobs/8003041",
+      "first_seen": "2026-12-10",
       "is_new": true
     },
     {
@@ -73,21 +45,21 @@
       "is_new": false
     },
     {
+      "id": "jaswanth::Amazon::10624127",
+      "company": "Amazon",
+      "title": "Software Development Engineer",
+      "location": "Hyderabad, IND",
+      "url": "https://www.amazon.jobs/en/jobs/10624127/software-development-engineer",
+      "first_seen": "2026-12-09",
+      "is_new": false
+    },
+    {
       "id": "jaswanth::Amazon::10613775",
       "company": "Amazon",
       "title": "Software Development Engineer",
       "location": "Hyderabad, IND",
       "url": "https://www.amazon.jobs/en/jobs/10613775/software-development-engineer",
       "first_seen": "2026-11-25",
-      "is_new": false
-    },
-    {
-      "id": "jaswanth::Amazon::10610616",
-      "company": "Amazon",
-      "title": "Software Development Engineer",
-      "location": "Hyderabad, IND",
-      "url": "https://www.amazon.jobs/en/jobs/10610616/software-development-engineer",
-      "first_seen": "2026-11-21",
       "is_new": false
     },
     {
@@ -208,12 +180,21 @@
       "is_new": false
     },
     {
-      "id": "jaswanth::Amazon::10563217",
+      "id": "jaswanth::Amazon::10613545",
       "company": "Amazon",
-      "title": "Software Development Engineer 2",
-      "location": "Hyderabad, IND",
-      "url": "https://www.amazon.jobs/en/jobs/10563217/software-development-engineer-2",
-      "first_seen": "2026-09-29",
+      "title": "Software Development Engineer II",
+      "location": "Bengaluru, IND",
+      "url": "https://www.amazon.jobs/en/jobs/10613545/software-development-engineer-ii",
+      "first_seen": "2026-11-25",
+      "is_new": false
+    },
+    {
+      "id": "jaswanth::Amazon::10609445",
+      "company": "Amazon",
+      "title": "Software Development Engineer II",
+      "location": "Bengaluru, IND",
+      "url": "https://www.amazon.jobs/en/jobs/10609445/software-development-engineer-ii",
+      "first_seen": "2026-12-09",
       "is_new": false
     },
     {
@@ -223,15 +204,6 @@
       "location": "Bengaluru, IND",
       "url": "https://www.amazon.jobs/en/jobs/10553121/software-development-engineer-ii",
       "first_seen": "2026-09-18",
-      "is_new": false
-    },
-    {
-      "id": "jaswanth::Amazon::10613545",
-      "company": "Amazon",
-      "title": "Software Development Engineer II",
-      "location": "Bengaluru, IND",
-      "url": "https://www.amazon.jobs/en/jobs/10613545/software-development-engineer-ii",
-      "first_seen": "2026-11-25",
       "is_new": false
     },
     {
@@ -295,6 +267,15 @@
       "location": "Bengaluru, IND",
       "url": "https://www.amazon.jobs/en/jobs/10592289/software-development-engineer-ii-aft-sortation-aft-mansort",
       "first_seen": "2026-10-30",
+      "is_new": false
+    },
+    {
+      "id": "jaswanth::Amazon::10623197",
+      "company": "Amazon",
+      "title": "Software Development Engineer II, Account Compliance Tech",
+      "location": "Bengaluru, IND",
+      "url": "https://www.amazon.jobs/en/jobs/10623197/software-development-engineer-ii-account-compliance-tech",
+      "first_seen": "2026-12-09",
       "is_new": false
     },
     {
@@ -505,21 +486,21 @@
       "is_new": false
     },
     {
-      "id": "jaswanth::Amazon::10585995",
-      "company": "Amazon",
-      "title": "Software Development Engineer II, Prime Benefits",
-      "location": "Bengaluru, IND",
-      "url": "https://www.amazon.jobs/en/jobs/10585995/software-development-engineer-ii-prime-benefits",
-      "first_seen": "2026-10-22",
-      "is_new": false
-    },
-    {
       "id": "jaswanth::Amazon::10615106",
       "company": "Amazon",
       "title": "Software Development Engineer II, Prime Benefits",
       "location": "Bengaluru, IND",
       "url": "https://www.amazon.jobs/en/jobs/10615106/software-development-engineer-ii-prime-benefits",
       "first_seen": "2026-12-08",
+      "is_new": false
+    },
+    {
+      "id": "jaswanth::Amazon::10585995",
+      "company": "Amazon",
+      "title": "Software Development Engineer II, Prime Benefits",
+      "location": "Bengaluru, IND",
+      "url": "https://www.amazon.jobs/en/jobs/10585995/software-development-engineer-ii-prime-benefits",
+      "first_seen": "2026-10-22",
       "is_new": false
     },
     {
@@ -637,6 +618,15 @@
       "location": "Bengaluru, IND",
       "url": "https://www.amazon.jobs/en/jobs/10558895/software-development-engineer-alexa-for-shopping",
       "first_seen": "2026-09-25",
+      "is_new": false
+    },
+    {
+      "id": "jaswanth::Amazon::10623362",
+      "company": "Amazon",
+      "title": "Software Development Engineer, Amazon",
+      "location": "Bengaluru, IND",
+      "url": "https://www.amazon.jobs/en/jobs/10623362/software-development-engineer-amazon",
+      "first_seen": "2026-12-09",
       "is_new": false
     },
     {
@@ -991,12 +981,12 @@
       "is_new": false
     },
     {
-      "id": "jaswanth::Elastic::8462274",
-      "company": "Elastic",
-      "title": "Software Engineer, Platform Infrastructure",
-      "location": "India",
-      "url": "https://jobs.elastic.co/jobs?gh_jid=8462274&gh_jid=8462274",
-      "first_seen": "2026-12-08",
+      "id": "jaswanth::Databricks::8829029002",
+      "company": "Databricks",
+      "title": "Software Engineer (Infrastructure)",
+      "location": "Bengaluru, India",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8829029002",
+      "first_seen": "2026-09-30",
       "is_new": false
     },
     {
@@ -1018,30 +1008,12 @@
       "is_new": false
     },
     {
-      "id": "jaswanth::Oracle::351420",
-      "company": "Oracle",
-      "title": "Data Systems Software Engineer 2",
-      "location": "BENGALURU, KARNATAKA, India",
-      "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/351420",
-      "first_seen": "2026-12-01",
-      "is_new": false
-    },
-    {
       "id": "jaswanth::Oracle::341695",
       "company": "Oracle",
       "title": "Platform Software Engineer 2",
       "location": "BENGALURU, KARNATAKA, India",
       "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/341695",
       "first_seen": "2026-12-08",
-      "is_new": false
-    },
-    {
-      "id": "jaswanth::Oracle::351031",
-      "company": "Oracle",
-      "title": "Platform Software Engineer 2",
-      "location": "HYDERABAD, TELANGANA, India",
-      "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/351031",
-      "first_seen": "2026-11-21",
       "is_new": false
     },
     {
@@ -1054,12 +1026,12 @@
       "is_new": false
     },
     {
-      "id": "jaswanth::Oracle::352278",
+      "id": "jaswanth::Oracle::352946",
       "company": "Oracle",
-      "title": "Platform Software Engineer 2",
+      "title": "Software Developer Engineer",
       "location": "BENGALURU, KARNATAKA, India",
-      "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/352278",
-      "first_seen": "2026-12-03",
+      "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/352946",
+      "first_seen": "2026-12-10",
       "is_new": false
     },
     {
@@ -1123,15 +1095,6 @@
       "location": "Bangalore",
       "url": "https://stripe.com/jobs/search?gh_jid=8209970",
       "first_seen": "2026-09-22",
-      "is_new": false
-    },
-    {
-      "id": "jaswanth::Twilio::8247112",
-      "company": "Twilio",
-      "title": "Software Engineer (L2)",
-      "location": "Remote - India",
-      "url": "https://job-boards.greenhouse.io/twilio/jobs/8247112",
-      "first_seen": "2026-10-06",
       "is_new": false
     }
   ]
