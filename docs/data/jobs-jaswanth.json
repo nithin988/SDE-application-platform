@@ -1,59 +1,14 @@
 {
   "profile": "jaswanth",
   "label": "Jaswanth \u2014 SDE 2 / Software Development Engineer II",
-  "generated_at": "2026-12-11T20:18:21.834875+00:00",
-  "total": 121,
-  "new_today": 5,
+  "generated_at": "2026-12-12T19:06:43.104850+00:00",
+  "total": 120,
+  "new_today": 0,
   "errors": [
     "Nvidia: 429 Client Error: Too Many Requests for url: https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/NVIDIAExternalCareerSite/jobs",
     "Mastercard: 429 Client Error: Too Many Requests for url: https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/jobs"
   ],
   "jobs": [
-    {
-      "id": "jaswanth::Amazon::10626653",
-      "company": "Amazon",
-      "title": "Software Development Engineer II, EU INTech PGX",
-      "location": "Bengaluru, IND",
-      "url": "https://www.amazon.jobs/en/jobs/10626653/software-development-engineer-ii-eu-intech-pgx",
-      "first_seen": "2026-12-11",
-      "is_new": true
-    },
-    {
-      "id": "jaswanth::Amazon::10626645",
-      "company": "Amazon",
-      "title": "Software Development Engineer II, EU INTech PGX",
-      "location": "Bengaluru, IND",
-      "url": "https://www.amazon.jobs/en/jobs/10626645/software-development-engineer-ii-eu-intech-pgx",
-      "first_seen": "2026-12-11",
-      "is_new": true
-    },
-    {
-      "id": "jaswanth::Amazon::10624515",
-      "company": "Amazon",
-      "title": "Software Development Engineer, Amazon Time & Pay Innovation",
-      "location": "Hyderabad, IND",
-      "url": "https://www.amazon.jobs/en/jobs/10624515/software-development-engineer-amazon-time-pay-innovation",
-      "first_seen": "2026-12-11",
-      "is_new": true
-    },
-    {
-      "id": "jaswanth::Amazon::10590906",
-      "company": "Amazon",
-      "title": "Software Development Engineer, RBS Tech",
-      "location": "Bengaluru, IND",
-      "url": "https://www.amazon.jobs/en/jobs/10590906/software-development-engineer-rbs-tech",
-      "first_seen": "2026-12-11",
-      "is_new": true
-    },
-    {
-      "id": "jaswanth::Oracle::346271",
-      "company": "Oracle",
-      "title": "Platform Software Engineer (Java & Cloud/DevOps)",
-      "location": "BENGALURU, KARNATAKA, India",
-      "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/346271",
-      "first_seen": "2026-12-11",
-      "is_new": true
-    },
     {
       "id": "jaswanth::Airbnb::8312713",
       "company": "Airbnb",
@@ -91,15 +46,6 @@
       "is_new": false
     },
     {
-      "id": "jaswanth::Amazon::10571793",
-      "company": "Amazon",
-      "title": "Software Development Engineer",
-      "location": "Bengaluru, IND",
-      "url": "https://www.amazon.jobs/en/jobs/10571793/software-development-engineer",
-      "first_seen": "2026-10-08",
-      "is_new": false
-    },
-    {
       "id": "jaswanth::Amazon::10571791",
       "company": "Amazon",
       "title": "Software Development Engineer",
@@ -133,6 +79,15 @@
       "location": "Bengaluru, IND",
       "url": "https://www.amazon.jobs/en/jobs/3187761/software-development-engineer",
       "first_seen": "2026-09-10",
+      "is_new": false
+    },
+    {
+      "id": "jaswanth::Amazon::10571793",
+      "company": "Amazon",
+      "title": "Software Development Engineer",
+      "location": "Bengaluru, IND",
+      "url": "https://www.amazon.jobs/en/jobs/10571793/software-development-engineer",
+      "first_seen": "2026-10-08",
       "is_new": false
     },
     {
@@ -217,6 +172,15 @@
       "is_new": false
     },
     {
+      "id": "jaswanth::Amazon::10613545",
+      "company": "Amazon",
+      "title": "Software Development Engineer II",
+      "location": "Bengaluru, IND",
+      "url": "https://www.amazon.jobs/en/jobs/10613545/software-development-engineer-ii",
+      "first_seen": "2026-11-25",
+      "is_new": false
+    },
+    {
       "id": "jaswanth::Amazon::10555786",
       "company": "Amazon",
       "title": "Software Development Engineer II",
@@ -232,15 +196,6 @@
       "location": "Bengaluru, IND",
       "url": "https://www.amazon.jobs/en/jobs/10560180/software-development-engineer-ii",
       "first_seen": "2026-09-25",
-      "is_new": false
-    },
-    {
-      "id": "jaswanth::Amazon::10613545",
-      "company": "Amazon",
-      "title": "Software Development Engineer II",
-      "location": "Bengaluru, IND",
-      "url": "https://www.amazon.jobs/en/jobs/10613545/software-development-engineer-ii",
-      "first_seen": "2026-11-25",
       "is_new": false
     },
     {
@@ -433,6 +388,24 @@
       "is_new": false
     },
     {
+      "id": "jaswanth::Amazon::10626653",
+      "company": "Amazon",
+      "title": "Software Development Engineer II, EU INTech PGX",
+      "location": "Bengaluru, IND",
+      "url": "https://www.amazon.jobs/en/jobs/10626653/software-development-engineer-ii-eu-intech-pgx",
+      "first_seen": "2026-12-11",
+      "is_new": false
+    },
+    {
+      "id": "jaswanth::Amazon::10626645",
+      "company": "Amazon",
+      "title": "Software Development Engineer II, EU INTech PGX",
+      "location": "Bengaluru, IND",
+      "url": "https://www.amazon.jobs/en/jobs/10626645/software-development-engineer-ii-eu-intech-pgx",
+      "first_seen": "2026-12-11",
+      "is_new": false
+    },
+    {
       "id": "jaswanth::Amazon::10607819",
       "company": "Amazon",
       "title": "Software Development Engineer II, Edge Intelli",
@@ -529,15 +502,6 @@
       "location": "Bengaluru, IND",
       "url": "https://www.amazon.jobs/en/jobs/10607560/software-development-engineer-ii-prime-video-sports",
       "first_seen": "2026-11-27",
-      "is_new": false
-    },
-    {
-      "id": "jaswanth::Amazon::10565475",
-      "company": "Amazon",
-      "title": "Software Development Engineer II, SP Support",
-      "location": "Bengaluru, IND",
-      "url": "https://www.amazon.jobs/en/jobs/10565475/software-development-engineer-ii-sp-support",
-      "first_seen": "2026-10-01",
       "is_new": false
     },
     {
@@ -682,6 +646,15 @@
       "location": "Hyderabad, IND",
       "url": "https://www.amazon.jobs/en/jobs/10427781/software-development-engineer-amazon-time-pay-innovation",
       "first_seen": "2026-09-24",
+      "is_new": false
+    },
+    {
+      "id": "jaswanth::Amazon::10624515",
+      "company": "Amazon",
+      "title": "Software Development Engineer, Amazon Time & Pay Innovation",
+      "location": "Hyderabad, IND",
+      "url": "https://www.amazon.jobs/en/jobs/10624515/software-development-engineer-amazon-time-pay-innovation",
+      "first_seen": "2026-12-11",
       "is_new": false
     },
     {
@@ -856,6 +829,15 @@
       "is_new": false
     },
     {
+      "id": "jaswanth::Amazon::10590906",
+      "company": "Amazon",
+      "title": "Software Development Engineer, RBS Tech",
+      "location": "Bengaluru, IND",
+      "url": "https://www.amazon.jobs/en/jobs/10590906/software-development-engineer-rbs-tech",
+      "first_seen": "2026-12-11",
+      "is_new": false
+    },
+    {
       "id": "jaswanth::Amazon::10590909",
       "company": "Amazon",
       "title": "Software Development Engineer, RBS Tech",
@@ -1006,6 +988,15 @@
       "location": "Bangalore, India",
       "url": "https://job-boards.greenhouse.io/gitlab/jobs/8916232002",
       "first_seen": "2026-10-28",
+      "is_new": false
+    },
+    {
+      "id": "jaswanth::Oracle::346271",
+      "company": "Oracle",
+      "title": "Platform Software Engineer (Java & Cloud/DevOps)",
+      "location": "BENGALURU, KARNATAKA, India",
+      "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/346271",
+      "first_seen": "2026-12-11",
       "is_new": false
     },
     {

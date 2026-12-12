@@ -1,14 +1,23 @@
 {
   "profile": "nithin",
   "label": "Nithin \u2014 SDE 1 (entry level, ~1 YOE)",
-  "generated_at": "2026-12-11T20:18:21.827871+00:00",
-  "total": 4,
-  "new_today": 0,
+  "generated_at": "2026-12-12T19:06:43.096796+00:00",
+  "total": 5,
+  "new_today": 1,
   "errors": [
     "Nvidia: 429 Client Error: Too Many Requests for url: https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/NVIDIAExternalCareerSite/jobs",
     "Mastercard: 429 Client Error: Too Many Requests for url: https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/jobs"
   ],
   "jobs": [
+    {
+      "id": "nithin::Amazon::10627482",
+      "company": "Amazon",
+      "title": "System Development Engineer, Salesforce & AWS Developer, Amazon Shipping",
+      "location": "Hyderabad, IND",
+      "url": "https://www.amazon.jobs/en/jobs/10627482/system-development-engineer-salesforce-aws-developer-amazon-shipping",
+      "first_seen": "2026-12-12",
+      "is_new": true
+    },
     {
       "id": "nithin::Amazon::10580008",
       "company": "Amazon",
