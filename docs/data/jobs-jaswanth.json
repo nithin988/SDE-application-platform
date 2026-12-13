@@ -1,14 +1,41 @@
 {
   "profile": "jaswanth",
   "label": "Jaswanth \u2014 SDE 2 / Software Development Engineer II",
-  "generated_at": "2026-12-12T19:06:43.104850+00:00",
-  "total": 120,
-  "new_today": 0,
+  "generated_at": "2026-12-13T18:40:25.120547+00:00",
+  "total": 123,
+  "new_today": 3,
   "errors": [
     "Nvidia: 429 Client Error: Too Many Requests for url: https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/NVIDIAExternalCareerSite/jobs",
     "Mastercard: 429 Client Error: Too Many Requests for url: https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/jobs"
   ],
   "jobs": [
+    {
+      "id": "jaswanth::Amazon::10627464",
+      "company": "Amazon",
+      "title": "Software Development Engineer II, Timehub Experience",
+      "location": "Hyderabad, IND",
+      "url": "https://www.amazon.jobs/en/jobs/10627464/software-development-engineer-ii-timehub-experience",
+      "first_seen": "2026-12-13",
+      "is_new": true
+    },
+    {
+      "id": "jaswanth::Amazon::10627463",
+      "company": "Amazon",
+      "title": "Software Development Engineer, Time & Pay Innovation",
+      "location": "Hyderabad, IND",
+      "url": "https://www.amazon.jobs/en/jobs/10627463/software-development-engineer-time-pay-innovation",
+      "first_seen": "2026-12-13",
+      "is_new": true
+    },
+    {
+      "id": "jaswanth::Amazon::10627460",
+      "company": "Amazon",
+      "title": "Software Development Engineer, Time & Pay Innovation",
+      "location": "Hyderabad, IND",
+      "url": "https://www.amazon.jobs/en/jobs/10627460/software-development-engineer-time-pay-innovation",
+      "first_seen": "2026-12-13",
+      "is_new": true
+    },
     {
       "id": "jaswanth::Airbnb::8312713",
       "company": "Airbnb",
