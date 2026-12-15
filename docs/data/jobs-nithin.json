@@ -1,31 +1,14 @@
 {
   "profile": "nithin",
   "label": "Nithin \u2014 SDE 1 (entry level, ~1 YOE)",
-  "generated_at": "2026-12-14T20:14:13.984074+00:00",
+  "generated_at": "2026-12-15T23:57:27.688207+00:00",
   "total": 7,
-  "new_today": 2,
+  "new_today": 0,
   "errors": [
-    "Nvidia: 429 Client Error: Too Many Requests for url: https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/NVIDIAExternalCareerSite/jobs"
+    "Nvidia: 429 Client Error: Too Many Requests for url: https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/NVIDIAExternalCareerSite/jobs",
+    "Mastercard: 429 Client Error: Too Many Requests for url: https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/jobs"
   ],
   "jobs": [
-    {
-      "id": "nithin::Amazon::10627636",
-      "company": "Amazon",
-      "title": "System Development Engineer, Salesforce & AWS Developer, Amazon Shipping",
-      "location": "Hyderabad, IND",
-      "url": "https://www.amazon.jobs/en/jobs/10627636/system-development-engineer-salesforce-aws-developer-amazon-shipping",
-      "first_seen": "2026-12-14",
-      "is_new": true
-    },
-    {
-      "id": "nithin::Amazon::10627762",
-      "company": "Amazon",
-      "title": "Systems Development Engineer I, FO Support, FO Support",
-      "location": "Hyderabad, IND",
-      "url": "https://www.amazon.jobs/en/jobs/10627762/systems-development-engineer-i-fo-support-fo-support",
-      "first_seen": "2026-12-14",
-      "is_new": true
-    },
     {
       "id": "nithin::Amazon::10580008",
       "company": "Amazon",
@@ -54,12 +37,30 @@
       "is_new": false
     },
     {
+      "id": "nithin::Amazon::10627636",
+      "company": "Amazon",
+      "title": "System Development Engineer, Salesforce & AWS Developer, Amazon Shipping",
+      "location": "Hyderabad, IND",
+      "url": "https://www.amazon.jobs/en/jobs/10627636/system-development-engineer-salesforce-aws-developer-amazon-shipping",
+      "first_seen": "2026-12-14",
+      "is_new": false
+    },
+    {
       "id": "nithin::Amazon::10627482",
       "company": "Amazon",
       "title": "System Development Engineer, Salesforce & AWS Developer, Amazon Shipping",
       "location": "Hyderabad, IND",
       "url": "https://www.amazon.jobs/en/jobs/10627482/system-development-engineer-salesforce-aws-developer-amazon-shipping",
       "first_seen": "2026-12-12",
+      "is_new": false
+    },
+    {
+      "id": "nithin::Amazon::10627762",
+      "company": "Amazon",
+      "title": "Systems Development Engineer I, FO Support, FO Support",
+      "location": "Hyderabad, IND",
+      "url": "https://www.amazon.jobs/en/jobs/10627762/systems-development-engineer-i-fo-support-fo-support",
+      "first_seen": "2026-12-14",
       "is_new": false
     },
     {
