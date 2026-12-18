@@ -1,6 +1,10 @@
 {
-  "generated_at": "2026-12-18T10:12:06.215200+00:00",
+  "generated_at": "2026-12-18T16:35:01.986123+00:00",
   "tracked": [
+    {
+      "name": "Adobe",
+      "url": "https://adobe.wd5.myworkdayjobs.com/external_experienced"
+    },
     {
       "name": "Affirm",
       "url": "https://job-boards.greenhouse.io/affirm"
@@ -8,6 +12,10 @@
     {
       "name": "Airbnb",
       "url": "https://job-boards.greenhouse.io/airbnb"
+    },
+    {
+      "name": "Airtable",
+      "url": "https://job-boards.greenhouse.io/airtable"
     },
     {
       "name": "Amazon",
@@ -26,6 +34,10 @@
       "url": "https://job-boards.greenhouse.io/brex"
     },
     {
+      "name": "CRED",
+      "url": "https://jobs.lever.co/cred"
+    },
+    {
       "name": "Cloudflare",
       "url": "https://job-boards.greenhouse.io/cloudflare"
     },
@@ -42,8 +54,16 @@
       "url": "https://job-boards.greenhouse.io/datadog"
     },
     {
+      "name": "Discord",
+      "url": "https://job-boards.greenhouse.io/discord"
+    },
+    {
       "name": "Dropbox",
       "url": "https://job-boards.greenhouse.io/dropbox"
+    },
+    {
+      "name": "Druva",
+      "url": "https://job-boards.greenhouse.io/druva"
     },
     {
       "name": "Elastic",
@@ -62,12 +82,32 @@
       "url": "https://job-boards.greenhouse.io/gitlab"
     },
     {
+      "name": "Groww",
+      "url": "https://job-boards.greenhouse.io/groww"
+    },
+    {
       "name": "Gusto",
       "url": "https://job-boards.greenhouse.io/gusto"
     },
     {
+      "name": "Instacart",
+      "url": "https://job-boards.greenhouse.io/instacart"
+    },
+    {
+      "name": "Lyft",
+      "url": "https://job-boards.greenhouse.io/lyft"
+    },
+    {
+      "name": "Meesho",
+      "url": "https://jobs.lever.co/meesho"
+    },
+    {
       "name": "MongoDB",
       "url": "https://job-boards.greenhouse.io/mongodb"
+    },
+    {
+      "name": "Nvidia",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite"
     },
     {
       "name": "Okta",
@@ -84,6 +124,22 @@
     {
       "name": "Palantir",
       "url": "https://jobs.lever.co/palantir"
+    },
+    {
+      "name": "Paytm",
+      "url": "https://jobs.lever.co/paytm"
+    },
+    {
+      "name": "Pinterest",
+      "url": "https://job-boards.greenhouse.io/pinterest"
+    },
+    {
+      "name": "Razorpay",
+      "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited"
+    },
+    {
+      "name": "Reddit",
+      "url": "https://job-boards.greenhouse.io/reddit"
     },
     {
       "name": "Robinhood",
@@ -110,8 +166,20 @@
       "url": "https://job-boards.greenhouse.io/stripe"
     },
     {
+      "name": "Sumo Logic",
+      "url": "https://job-boards.greenhouse.io/sumologic"
+    },
+    {
       "name": "Twilio",
       "url": "https://job-boards.greenhouse.io/twilio"
+    },
+    {
+      "name": "Vercel",
+      "url": "https://job-boards.greenhouse.io/vercel"
+    },
+    {
+      "name": "Zeta",
+      "url": "https://jobs.lever.co/zeta"
     },
     {
       "name": "Zscaler",
@@ -119,10 +187,6 @@
     }
   ],
   "manual": [
-    {
-      "name": "Adobe",
-      "url": "https://careers.adobe.com/us/en/search-results?keywords=software%20engineer&location=India"
-    },
     {
       "name": "Apple",
       "url": "https://jobs.apple.com/en-in/search?location=india-INDC"
@@ -133,7 +197,7 @@
     },
     {
       "name": "Cisco",
-      "url": "https://careers.cisco.com/global/en/search-results?keywords=Software%20Engineer&location=India"
+      "url": "https://www.google.com/search?q=Cisco%20careers%20software%20engineer%20India"
     },
     {
       "name": "Flipkart",
@@ -160,10 +224,6 @@
       "url": "https://jobs.careers.microsoft.com/global/en/search?q=Software%20Engineer&lc=India"
     },
     {
-      "name": "Nvidia",
-      "url": "https://www.google.com/search?q=Nvidia%20careers%20software%20engineer%20India"
-    },
-    {
       "name": "PhonePe",
       "url": "https://www.google.com/search?q=PhonePe%20careers%20software%20engineer%20India"
     },
@@ -174,10 +234,6 @@
     {
       "name": "Qualcomm",
       "url": "https://careers.qualcomm.com/careers-home/jobs?keyword=software%20engineer&location=India"
-    },
-    {
-      "name": "Razorpay",
-      "url": "https://razorpay.com/jobs/"
     },
     {
       "name": "Rippling",
