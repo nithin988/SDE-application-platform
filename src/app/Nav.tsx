@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { useThumb } from "@/ui/components/Segmented";
+import { Logo } from "@/ui/components/primitives";
 import { apiKeys, settingsStore } from "@/state/stores";
 import { useStore } from "@/state/createStore";
 
@@ -52,7 +53,7 @@ export function Nav({ onSettings }: { onSettings: () => void }) {
     <>
       <header className={`nav${scrolled ? " scrolled" : ""}`}>
         <div className="nav-in">
-          <NavLink to="/openings" className="brand" viewTransition><i />Fitted</NavLink>
+          <NavLink to="/openings" className="brand" viewTransition><Logo />Fitted</NavLink>
           <div className="seg navtabs" ref={topRef} role="navigation" aria-label="Pages">{links("")}</div>
           <span className={`nav-title${titleOn ? " on" : ""}`} aria-hidden="true">{title}</span>
           <button className="keybtn" type="button" onClick={onSettings}><span className={`dot${hasKey ? " ok" : ""}`} />{hasKey ? "Gemini on" : "Add Gemini key"}</button>

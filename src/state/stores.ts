@@ -9,6 +9,8 @@ export const SettingsSchema = z.object({
   /** One key per line (or comma separated). More than one enables rotation when a key hits its quota. */
   keys: z.string().default(""),
   model: z.string().default("gemini-2.5-flash"),
+  /** Tailor new openings in the background as soon as the list loads. */
+  auto: z.boolean().default(true),
 });
 export const settingsStore = createStore("settings", SettingsSchema, () => SettingsSchema.parse({}));
 export const apiKeys = () => settingsStore.get().keys.split(/[\s,]+/).filter(Boolean);

@@ -1,10 +1,10 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Outlet, useNavigate } from "react-router-dom";
 import type { Job } from "@/domain/schemas";
 import { useJobs } from "@/ui/hooks/useJobs";
 import { useStore } from "@/state/createStore";
-import { appliedStore, apiKeys, profileStore, resultsStore, saveResult } from "@/state/stores";
-import { tailorService } from "@/services/container";
+import { apiKeys, appliedStore, resultsStore, settingsStore } from "@/state/stores";
+import { canTailor, pendingJobs, tailorBatch } from "@/services/batchTailor";
 import { Segmented } from "@/ui/components/Segmented";
 import { Chevron, Empty, LargeTitle, Monogram, Pill } from "@/ui/components/primitives";
 import { toast } from "@/ui/components/Toast";
@@ -31,20 +31,22 @@ export function OpeningsPage() {
   const tailoredCount = Object.keys(results).filter((k) => !k.startsWith("ext:")).length;
   const gen = feed ? new Date(feed.generated_at) : null;
 
-  const todo = jobs.filter((j) => j.description && !results[j.id] && !applied[j.id]);
-  async function tailorAll() {
-    const p = profileStore.get();
-    if (!p.contact.name || p.experience.length + p.projects.length === 0) return toast("Fill in your profile first.");
-    if (apiKeys().length === 0) return toast("Add your Gemini key first.");
-    const queue = todo.slice(0, 12);
-    setBatch({ done: 0, total: queue.length });
-    for (const [n, j] of queue.entries()) {
-      try { saveResult(await tailorService.tailor({ profile: p, key: j.id, company: j.company, role: j.title, url: j.url, jd: j.description, notes: "" })); }
-      catch (e) { toast(e instanceof Error ? e.message : "Stopped."); break; }
-      setBatch({ done: n + 1, total: queue.length });
-    }
-    setBatch(null); toast("Resumes are ready. Open a role to download.");
+  const todo = pendingJobs(jobs);
+  const settings = useStore(settingsStore);
+  async function runBatch(manual: boolean) {
+    if (manual && !canTailor()) return toast(apiKeys().length === 0 ? "Add your Gemini key first." : "Fill in your profile first.");
+    const out = await tailorBatch(jobs, (done, total) => setBatch(done < total ? { done, total } : null));
+    setBatch(null);
+    if (out.error) toast(out.error);
+    else if (manual && out.done) toast("Resumes are ready. Open a role to download.");
   }
+  const autoKey = useRef("");
+  useEffect(() => {
+    if (!settings.auto || jobs.length === 0 || !feed || autoKey.current === feed.generated_at) return;
+    autoKey.current = feed.generated_at;
+    void runBatch(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per feed load
+  }, [feed, settings.auto, settings.keys]);
 
   let i = 0;
   const group = (title: string, l: Job[]) => l.length === 0 ? null : (
@@ -80,7 +82,7 @@ export function OpeningsPage() {
         </select>
         <Segmented<Tab> label="Show" value={tab} onChange={setTab} options={[{ value: "open", label: "To apply" }, { value: "new", label: "New" }, { value: "applied", label: "Applied" }]} />
         <button className="btn sm" onClick={() => refresh().then(() => toast("Up to date."))}>Refresh</button>
-        {todo.length > 0 && <button className="btn sm primary" disabled={!!batch} onClick={tailorAll}>{batch ? `Tailoring ${batch.done + 1} of ${batch.total}` : `Tailor ${Math.min(todo.length, 12)} new`}</button>}
+        {todo.length > 0 && <button className="btn sm primary" disabled={!!batch} onClick={() => runBatch(true)}>{batch ? `Tailoring ${batch.done + 1} of ${batch.total}` : `Tailor ${Math.min(todo.length, 12)} new`}</button>}
       </div>
 
       {error ? <Empty>{error}</Empty>
