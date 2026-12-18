@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import type { Resume } from "@/domain/schemas";
 import { coverage } from "@/domain/coverage";
@@ -19,7 +19,9 @@ export interface TailorDefaults { company: string; role: string; url: string }
 interface Props {
   /** Fixed key for a listed job; omit for outside postings (a key is minted on first run). */
   resultKey?: string;
-  defaults?: Partial<TailorDefaults>;
+  defaults?: Partial<TailorDefaults & { jd: string }>;
+  /** Start tailoring as soon as the panel opens, when the posting text is already known. */
+  autoRun?: boolean;
   /** Outside postings let the user type company, role and link. */
   external?: boolean;
   onKey?: (key: string) => void;
@@ -27,14 +29,14 @@ interface Props {
 
 const ready = (p: { contact: { name: string }; experience: unknown[]; projects: unknown[] }) => !!(p.contact.name && (p.experience.length || p.projects.length));
 
-export function TailorPanel({ resultKey, defaults, external, onKey }: Props) {
+export function TailorPanel({ resultKey, defaults, autoRun, external, onKey }: Props) {
   const profile = useStore(profileStore);
   const results = useStore(resultsStore);
   const [key, setKey] = useState(resultKey);
   const result = key ? results[key] : undefined;
 
   const [meta, setMeta] = useState<TailorDefaults>({ company: result?.company ?? defaults?.company ?? "", role: result?.role ?? defaults?.role ?? "", url: result?.url ?? defaults?.url ?? "" });
-  const [jd, setJd] = useState(result?.jd ?? "");
+  const [jd, setJd] = useState(result?.jd ?? defaults?.jd ?? "");
   const [notes, setNotes] = useState(result?.notes ?? "");
   const [step, setStep] = useState<RunStep | null>(null);
   const [editing, setEditing] = useState(false);
@@ -66,6 +68,14 @@ export function TailorPanel({ resultKey, defaults, external, onKey }: Props) {
     } finally { setStep(null); }
   }
 
+  const started = useRef(false);
+  useEffect(() => {
+    if (!autoRun || started.current || result || !jd.trim() || noKey || noProfile) return;
+    started.current = true;
+    void run(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once on open
+  }, []);
+
   async function toggleEdit() {
     const el = paper.current?.element;
     if (editing && el && result) {
@@ -90,7 +100,7 @@ export function TailorPanel({ resultKey, defaults, external, onKey }: Props) {
       {(noProfile || noKey) && <div className="note">{noProfile ? <>Your profile is empty. <Link to="/profile">Fill it in first</Link>, then tailor.</> : "Add your Gemini key (top right) to tailor."}</div>}
 
       <section className="panel">
-        {!result && <><h2>{external ? "Outside opening" : "Tailor for this job"}</h2><p className="sub">{external ? "Paste the description or a link. Gemini works out what they want, then rewrites your real experience to match." : "Paste the job description for the best result, or leave it empty and Gemini will try to read the link."}</p></>}
+        {!result && <><h2>{external ? "Outside opening" : "Tailor for this job"}</h2><p className="sub">{external ? "Paste the description or a link. Gemini works out what they want, then rewrites your real experience to match." : defaults?.jd ? "The posting was read during the daily scan. Your resume is tailored to it automatically." : "This posting had no readable description. Paste it for the best result, or leave it empty and Gemini will try the link."}</p></>}
         <div className="stack" style={{ gap: 12 }}>
           {external && <>
             <label className="f">Job link<input className="field" type="url" placeholder="https://..." value={meta.url} onChange={(e) => setMeta({ ...meta, url: e.target.value })} /></label>
@@ -98,14 +108,14 @@ export function TailorPanel({ resultKey, defaults, external, onKey }: Props) {
               <label className="f">Company<input className="field" value={meta.company} onChange={(e) => setMeta({ ...meta, company: e.target.value })} /></label>
               <label className="f">Role<input className="field" value={meta.role} onChange={(e) => setMeta({ ...meta, role: e.target.value })} /></label>
             </div></>}
-          <details open={!result}>
-            <summary style={{ cursor: "pointer", fontWeight: 600, color: "var(--muted)", fontSize: 14, marginBottom: 10, display: result ? "block" : "none" }}>Posting and notes</summary>
+          <details open={!result && !defaults?.jd}>
+            <summary style={{ cursor: "pointer", fontWeight: 600, color: "var(--muted)", fontSize: 14, marginBottom: 10, display: result || defaults?.jd ? "block" : "none" }}>Posting and notes</summary>
             <div className="stack" style={{ gap: 12 }}>
               <label className="f">Job description<textarea ref={jdField} className="field" rows={result ? 5 : 8} placeholder="Paste the posting here" value={jd} onChange={(e) => setJd(e.target.value)} /></label>
               <label className="f">Steer it <span className="h">optional</span><input className="field" placeholder="e.g. lead with the cloud cost work" value={notes} onChange={(e) => setNotes(e.target.value)} /></label>
             </div>
           </details>
-          <button className="btn primary wide" disabled={busy} onClick={() => run(false)}>{result ? "Regenerate" : "Tailor resume"}</button>
+          <button className="btn primary wide" disabled={busy} onClick={() => run(false)}>{result ? "Regenerate" : autoRun && defaults?.jd && !noKey && !noProfile ? "Tailor again" : "Tailor resume"}</button>
         </div>
       </section>
 

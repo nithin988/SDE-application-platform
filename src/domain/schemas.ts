@@ -39,6 +39,7 @@ export const ProfileSchema = z.object({
 export const JobSchema = z.object({
   id: z.string(), company: z.string(), title: z.string(), location: z.string().default(""),
   url: z.string(), first_seen: z.string().default(""), is_new: z.boolean().default(false),
+  description: z.string().default(""),
 });
 export const JobsFeedSchema = z.object({
   label: z.string().default(""), generated_at: z.string(), total: z.number().default(0),

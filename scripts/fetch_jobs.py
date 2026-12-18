@@ -9,6 +9,7 @@ SDE-2 for Jaswanth - in South Indian tech hubs. Dedupes against
 previously-seen postings per profile and writes one JSON file per person
 for the dashboard to render.
 """
+import html as htmllib
 import json
 import re
 import sys
@@ -246,6 +247,8 @@ def fetch_lever(cfg):
                 "title": j.get("text", ""),
                 "location": categories.get("location", ""),
                 "url": j.get("hostedUrl", ""),
+                "description": clean_text(j.get("descriptionPlain", "") + "\n" + "\n".join(
+                    f"{x.get('text', '')}\n{clean_text(x.get('content', ''))}" for x in j.get("lists", []) or [])),
             }
         )
     return out
@@ -348,12 +351,50 @@ def fetch_amazon(cfg):
                         "location": f"{city}, {country}",
                         "url": "https://www.amazon.jobs" + j.get("job_path", ""),
                         "min_years": min_years_required(j.get("basic_qualifications", "")),
+                        "description": clean_text("\n".join(filter(None, [
+                            j.get("description", ""),
+                            "Basic qualifications:\n" + (j.get("basic_qualifications") or ""),
+                            "Preferred qualifications:\n" + (j.get("preferred_qualifications") or ""),
+                        ]))),
                     }
                 )
             offset += page_size
             if offset >= data.get("hits", 0):
                 break
     return out
+
+
+DESC_LIMIT = 6000
+
+
+def clean_text(raw: str) -> str:
+    """HTML (possibly entity-escaped, as Greenhouse sends it) to readable plain text."""
+    t = htmllib.unescape(htmllib.unescape(raw or ""))
+    t = re.sub(r"(?i)<br\s*/?>|</p>|</li>|</h\d>|</div>", "\n", t)
+    t = re.sub(r"(?i)<li[^>]*>", "- ", t)
+    t = re.sub(r"<[^>]+>", " ", t)
+    t = re.sub(r"[ \t\u00a0]+", " ", t)
+    t = re.sub(r"\n\s*\n+", "\n\n", t)
+    return t.strip()[:DESC_LIMIT]
+
+
+def describe(cfg: dict, job: dict) -> str:
+    """Fetch the full posting text for one matched job. Lever and Amazon already carry it
+    in the list payload; Greenhouse and Workday need one extra call per job. Never raises."""
+    try:
+        ctype = cfg.get("type")
+        if ctype == "greenhouse":
+            r = requests.get(f"https://boards-api.greenhouse.io/v1/boards/{cfg['token']}/jobs/{job['raw_id']}", headers=HEADERS, timeout=TIMEOUT)
+            r.raise_for_status()
+            return clean_text(r.json().get("content", ""))
+        if ctype == "workday":
+            base = f"https://{cfg['tenant']}.{cfg['wdHost']}.myworkdayjobs.com"
+            r = requests.get(f"{base}/wday/cxs/{cfg['tenant']}/{cfg['site']}{job['raw_id']}", headers=HEADERS, timeout=TIMEOUT)
+            r.raise_for_status()
+            return clean_text((r.json().get("jobPostingInfo") or {}).get("jobDescription", ""))
+    except Exception:  # noqa: BLE001 - a missing description just means the app reads the link instead
+        pass
+    return ""
 
 
 FETCHERS = {
@@ -459,6 +500,13 @@ def main():
         encoding="utf-8",
     )
 
+    # Descriptions already fetched on earlier runs are reused so a daily run only fetches new postings.
+    known = {}
+    for pk in PROFILES:
+        for old in load_json(DATA_DIR / f"jobs-{pk}.json", {}).get("jobs", []):
+            if old.get("description"):
+                known[old["id"].split("::", 1)[1]] = old["description"]
+
     summary_lines = []
 
     for profile_key, profile in PROFILES.items():
@@ -471,9 +519,13 @@ def main():
                 is_new = job_id not in seen
                 first_seen = seen.get(job_id, today)
                 seen[job_id] = first_seen
+                cache_key = f"{company_name}::{j['raw_id']}"
+                if cache_key not in known:
+                    known[cache_key] = j.get("description") or describe(all_configs_by_name[company_name], j)
                 results.append(
                     {
                         "id": job_id,
+                        "description": known[cache_key],
                         "company": company_name,
                         "title": j["title"],
                         "location": j["location"],

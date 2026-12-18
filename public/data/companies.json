@@ -1,10 +1,6 @@
 {
-  "generated_at": "2026-12-18T16:35:01.986123+00:00",
+  "generated_at": "2026-12-18T16:41:25.183766+00:00",
   "tracked": [
-    {
-      "name": "Adobe",
-      "url": "https://adobe.wd5.myworkdayjobs.com/external_experienced"
-    },
     {
       "name": "Affirm",
       "url": "https://job-boards.greenhouse.io/affirm"
@@ -98,16 +94,16 @@
       "url": "https://job-boards.greenhouse.io/lyft"
     },
     {
+      "name": "Mastercard",
+      "url": "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers"
+    },
+    {
       "name": "Meesho",
       "url": "https://jobs.lever.co/meesho"
     },
     {
       "name": "MongoDB",
       "url": "https://job-boards.greenhouse.io/mongodb"
-    },
-    {
-      "name": "Nvidia",
-      "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite"
     },
     {
       "name": "Okta",
@@ -188,6 +184,10 @@
   ],
   "manual": [
     {
+      "name": "Adobe",
+      "url": "https://www.google.com/search?q=Adobe%20careers%20software%20engineer%20India"
+    },
+    {
       "name": "Apple",
       "url": "https://jobs.apple.com/en-in/search?location=india-INDC"
     },
@@ -216,12 +216,12 @@
       "url": "https://jobs.intuit.com/search-jobs/India"
     },
     {
-      "name": "Mastercard",
-      "url": "https://www.google.com/search?q=Mastercard%20careers%20software%20engineer%20India"
-    },
-    {
       "name": "Microsoft",
       "url": "https://jobs.careers.microsoft.com/global/en/search?q=Software%20Engineer&lc=India"
+    },
+    {
+      "name": "Nvidia",
+      "url": "https://www.google.com/search?q=Nvidia%20careers%20software%20engineer%20India"
     },
     {
       "name": "PhonePe",

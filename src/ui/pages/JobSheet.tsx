@@ -36,7 +36,7 @@ export function JobSheet() {
         <a className="btn dark" href={job.url} target="_blank" rel="noopener noreferrer">Apply ↗</a>
         <button className="btn" onClick={toggleApplied}>{done ? `Applied ${done} · Undo` : "Mark applied"}</button>
       </div>
-      <TailorPanel resultKey={job.id} defaults={{ company: job.company, role: job.title, url: job.url }} />
+      <TailorPanel resultKey={job.id} autoRun defaults={{ company: job.company, role: job.title, url: job.url, jd: job.description }} />
     </Sheet>
   );
 }

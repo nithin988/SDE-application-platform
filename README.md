@@ -1,4 +1,4 @@
-# SDE Desk
+# Fitted
 
 A job-search workspace: a daily radar of entry-level SDE openings, a directory of top India tech careers pages, and an AI resume tailor that turns one master profile into a one-page, ATS-friendly PDF for any posting.
 
@@ -8,7 +8,7 @@ React 19 · TypeScript (strict) · Vite · Zod · Vitest · GitHub Actions → G
 
 | Page | Purpose |
 |---|---|
-| **Openings** | The daily radar. Open a role to see a sheet where you tailor a resume for that exact posting and download it as PDF. |
+| **Openings** | The daily radar. Open a role and its resume is tailored automatically from the scanned description, with match score, gaps and PDF download. "Tailor new" does every listed role in one go. |
 | **Companies** | Careers pages of employers hiring in India. Star, search, add your own. Shows open-role counts for companies the radar scans. |
 | **Tailor** | The same tailoring flow for outside openings: paste a description or a link. |
 | **Profile** | Your master resume, confirmed skills, "stretch" skills, a never-claim list and an extra-facts bank. Import from text, back up and restore. |
@@ -37,7 +37,7 @@ public/data/*.json  ◄── scripts/fetch_jobs.py (Python, daily GitHub Action
 
 ### How a resume is produced
 
-1. **Read** the posting (pasted, or Gemini opens the link).
+1. **Read** the posting. The daily scan stores each opening's description, so listed jobs tailor on open with nothing to paste. For outside openings you paste it, or Gemini opens the link.
 2. **Analyze** it into structured requirements: must-haves, weighted keywords with aliases, themes.
 3. **Write** the resume from the profile in the posting's vocabulary.
 4. **Verify**, in code, not in the prompt: employers, titles, dates and education are copied back from the profile; any number not present in the profile is flagged (and triggers one automatic repair pass); the never-claim list is checked.

@@ -1,4 +1,4 @@
-/* SDE Desk design system: tokens, iOS-style surfaces and motion. */
+/* Fitted design system: tokens, iOS-style surfaces and motion. */
 :root{
   --bg:#eceef2; --card:#fff; --ink:#111418; --muted:#6a7079; --line:rgba(60,66,78,.14); --fill:rgba(118,126,140,.13); --fill2:rgba(118,126,140,.2);
   --accent:#e2481f; --on-accent:#fff; --green:#17895a; --green-bg:rgba(23,137,90,.13); --red:#c3342a; --red-bg:rgba(195,52,42,.12); --amber:#a96a08; --amber-bg:rgba(201,130,12,.15);
