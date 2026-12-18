@@ -1,9 +1,9 @@
 /* Fitted design system: tokens, iOS-style surfaces and motion. */
 :root{
-  --bg:#f1f2f8; --card:#fff; --ink:#0e1022; --muted:#62678a; --line:rgba(40,46,110,.13); --fill:rgba(80,90,170,.09); --fill2:rgba(80,90,170,.16);
-  --wash:radial-gradient(900px 420px at 50% -140px,rgba(59,70,241,.13),transparent 72%),radial-gradient(500px 300px at 100% 0,rgba(20,170,160,.07),transparent 70%);
-  --accent:#3b46f1; --on-accent:#fff; --green:#17895a; --green-bg:rgba(23,137,90,.13); --red:#c3342a; --red-bg:rgba(195,52,42,.12); --amber:#a96a08; --amber-bg:rgba(201,130,12,.15);
-  --glass:rgba(244,245,251,.74);
+  --bg:#eceee9; --card:#fcfdfb; --ink:#121613; --muted:#5d665e; --line:rgba(30,48,34,.14); --fill:rgba(80,104,84,.11); --fill2:rgba(80,104,84,.19);
+  --wash:radial-gradient(800px 380px at 8% -120px,rgba(226,72,31,.09),transparent 70%),radial-gradient(700px 360px at 100% -80px,rgba(90,130,98,.16),transparent 70%);
+  --accent:#e2481f; --on-accent:#fff; --green:#17895a; --green-bg:rgba(23,137,90,.13); --red:#c3342a; --red-bg:rgba(195,52,42,.12); --amber:#a96a08; --amber-bg:rgba(201,130,12,.15);
+  --glass:rgba(238,241,236,.74);
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --disp:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;
@@ -12,9 +12,9 @@
   color-scheme:light dark;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#090a13;--card:#14152a;--ink:#f1f2fb;--muted:#8d92b4;--line:rgba(160,170,255,.13);--fill:rgba(150,160,255,.09);--fill2:rgba(150,160,255,.16);
-    --wash:radial-gradient(900px 420px at 50% -140px,rgba(98,112,255,.24),transparent 72%),radial-gradient(500px 300px at 100% 0,rgba(40,200,190,.09),transparent 70%);
-    --accent:#8f9bff;--on-accent:#0a0c2e;--green:#52c892;--green-bg:rgba(82,200,146,.15);--red:#f08a80;--red-bg:rgba(240,138,128,.15);--amber:#e8b35c;--amber-bg:rgba(232,179,92,.16);--glass:rgba(12,13,26,.72)}
+  :root{--bg:#0a0d0b;--card:#141a16;--ink:#f0f3ee;--muted:#8d978f;--line:rgba(190,225,196,.12);--fill:rgba(170,205,176,.09);--fill2:rgba(170,205,176,.16);
+    --wash:radial-gradient(800px 380px at 8% -120px,rgba(255,106,66,.15),transparent 70%),radial-gradient(700px 360px at 100% -80px,rgba(80,140,96,.2),transparent 70%);
+    --accent:#ff6a42;--on-accent:#1b0b05;--green:#52c892;--green-bg:rgba(82,200,146,.15);--red:#f08a80;--red-bg:rgba(240,138,128,.15);--amber:#e8b35c;--amber-bg:rgba(232,179,92,.16);--glass:rgba(11,14,12,.72)}
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
@@ -30,7 +30,7 @@ button{font:inherit;color:inherit}
 .nav.scrolled{border-bottom-color:var(--line)}
 .nav-in{max-width:1040px;margin:0 auto;padding:0 20px;height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}
 .brand{font:700 17px var(--disp);letter-spacing:-.02em;display:flex;align-items:center;gap:9px;text-decoration:none;justify-self:start}
-.brand svg{width:28px;height:28px;flex:none;filter:drop-shadow(0 2px 6px rgba(59,70,241,.35))}
+.brand svg{width:26px;height:26px;flex:none}
 .nav-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) translateY(6px);font:600 16px var(--disp);opacity:0;transition:opacity .2s,transform .3s var(--ease);pointer-events:none;white-space:nowrap}
 .nav-title.on{opacity:1;transform:translate(-50%,-50%)}
 .seg{position:relative;display:inline-flex;background:var(--fill);border-radius:10px;padding:2px;isolation:isolate}
@@ -204,4 +204,6 @@ footer.foot{margin:44px 0 20px;color:var(--muted);font-size:13px}
 .check{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--fill);cursor:pointer}
 .check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent);flex:none}
 .check b{display:block;font-size:14.5px}.check small{display:block;color:var(--muted);font-size:13px;margin-top:2px;line-height:1.4}
-@media (prefers-color-scheme:dark){.seg .thumb{background:rgba(150,160,255,.24);box-shadow:none}.tabbar .seg .thumb{background:rgba(150,160,255,.2)}}
+@media (prefers-color-scheme:dark){.seg .thumb{background:rgba(190,225,196,.17);box-shadow:none}.tabbar .seg .thumb{background:rgba(190,225,196,.15)}}
+/* the centred tab strip already names the page on wide screens; the collapsing title would sit on top of it */
+@media(min-width:761px){.nav-title{display:none}}

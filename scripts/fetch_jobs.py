@@ -34,11 +34,15 @@ LOCATION_INCLUDE = re.compile(
 
 # The job families both profiles care about (SDE/SWE and close synonyms).
 ROLE_FAMILY_INCLUDE = re.compile(
-    r"\b(software\s*(development\s*)?engineer|system(s)?\s*(development\s*)?engineer|"
-    r"software\s*developer|application\s*software\s*engineer|"
-    r"sde|swe|backend\s*engineer|"
-    r"frontend\s*engineer|full\s*stack\s*engineer|"
-    r"platform\s*engineer)\b",
+    r"\b(software\s*(development\s*|dev\s*)?engineer(ing)?(\s*(in|-)\s*test)?|"
+    r"system(s)?\s*(development\s*|dev\s*)?engineer|"
+    r"engineer,\s*software|"
+    r"software\s*developer|application\s*(software\s*)?(engineer|developer)|"
+    r"sde|swe|sdet|member\s*of\s*technical\s*staff|mts|"
+    r"(back[- ]?end|front[- ]?end|full[- ]?stack|web|java|python|golang|node(\.?js)?|react|mobile|"
+    r"android|ios)\s*(software\s*)?(engineer|developer)|"
+    r"platform\s*engineer|devops\s*engineer|cloud\s*engineer|"
+    r"(graduate|trainee)\s*(software\s*)?engineer)\b",
     re.IGNORECASE,
 )
 
@@ -63,7 +67,7 @@ LEVEL3PLUS_MARKER = re.compile(
 # make an otherwise-unmarked title at a non-Amazon company count as entry
 # level (see matches_entry_level for why unmarked defaults to NOT entry).
 ENTRY_SIGNAL = re.compile(
-    r"\b(new\s*grad(uate)?|university|entry[- ]?level|junior|jr\.?|"
+    r"\b(new\s*grad(uate)?|university|entry[- ]?level|junior|jr\.?|trainee|graduate\s*engineer|"
     r"associate|early[- ]?career|campus|fresher)\b",
     re.IGNORECASE,
 )
@@ -318,6 +322,8 @@ def fetch_amazon(cfg):
     queries = [
         "software+development+engineer",
         "systems+development+engineer",
+        "software+development+engineer+in+test",
+        "sde",
     ]
     seen_ids = set()
     out = []

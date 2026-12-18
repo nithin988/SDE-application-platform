@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T16:41:25.183766+00:00",
+  "generated_at": "2026-12-18T17:14:16.835162+00:00",
   "tracked": [
     {
       "name": "Affirm",
@@ -104,6 +104,10 @@
     {
       "name": "MongoDB",
       "url": "https://job-boards.greenhouse.io/mongodb"
+    },
+    {
+      "name": "Nvidia",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite"
     },
     {
       "name": "Okta",
@@ -218,10 +222,6 @@
     {
       "name": "Microsoft",
       "url": "https://jobs.careers.microsoft.com/global/en/search?q=Software%20Engineer&lc=India"
-    },
-    {
-      "name": "Nvidia",
-      "url": "https://www.google.com/search?q=Nvidia%20careers%20software%20engineer%20India"
     },
     {
       "name": "PhonePe",
