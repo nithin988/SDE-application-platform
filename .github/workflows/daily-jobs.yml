@@ -6,18 +6,22 @@ on:
     - cron: "0 4 * * *"
   workflow_dispatch: {}
 
-permissions:
-  contents: write
+concurrency:
+  group: daily-jobs
+  cancel-in-progress: false
 
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: pip
 
       - name: Install dependencies
         run: pip install -r requirements.txt
@@ -29,6 +33,15 @@ jobs:
         run: |
           git config user.name "job-scanner-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/seen.json docs/data/*.json
+          git add data/seen.json public/data/*.json
           git diff --cached --quiet || git commit -m "Daily job data update"
+          git pull --rebase origin main
           git push
+
+  deploy:
+    needs: fetch
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml

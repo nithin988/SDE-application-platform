@@ -20,7 +20,7 @@ import requests
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = ROOT / "config" / "companies.json"
 SEEN_PATH = ROOT / "data" / "seen.json"
-DATA_DIR = ROOT / "docs" / "data"
+DATA_DIR = ROOT / "public" / "data"
 
 HEADERS = {"User-Agent": "job-scanner/1.0 (personal job search tool)"}
 TIMEOUT = 20
