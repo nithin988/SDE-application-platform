@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
-import { GeminiError, createGeminiClient } from "./client";
+import { GeminiError, createGeminiClient, pickModel } from "./client";
 
 const ok = (text: string) => new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text }] } }] }), { status: 200 });
 const status = (s: number, message = "") => new Response(JSON.stringify({ error: { message } }), { status: s });
@@ -59,5 +59,42 @@ describe("GeminiClient", () => {
     await expect(bad.client.generateJson(z.object({ n: z.number() }), { prompt: "x" })).rejects.toBeInstanceOf(GeminiError);
     const wrong = make([ok('{"n":"three"}')]);
     await expect(wrong.client.generateJson(z.object({ n: z.number() }), { prompt: "x" })).rejects.toMatchObject({ code: "parse" });
+  });
+});
+
+const M = (name: string, methods = ["generateContent"]) => ({ name: `models/${name}`, supportedGenerationMethods: methods });
+const listing = (...n: string[]) => new Response(JSON.stringify({ models: n.map((x) => M(x)) }), { status: 200 });
+
+describe("pickModel", () => {
+  it("prefers the newest stable flash model and skips non-text or lite models", () => {
+    expect(pickModel([M("gemini-3.5-pro"), M("gemini-3.5-flash"), M("gemini-3.8-flash-preview"), M("gemini-3.5-flash-lite"), M("gemini-3.5-flash-image"), M("text-embedding-004"), { name: "models/gemini-9-flash", supportedGenerationMethods: ["embedContent"] }])).toBe("gemini-3.5-flash");
+  });
+  it("returns null when nothing usable is offered", () => { expect(pickModel([M("gemma-3"), M("gemini-embedding-001")])).toBeNull(); });
+});
+
+describe("model discovery", () => {
+  function withCache(responses: Response[]) {
+    let model = ""; const urls: string[] = [];
+    const fetchImpl = vi.fn(async (u: RequestInfo | URL) => { urls.push(String(u)); return responses.shift()!; }) as unknown as typeof fetch;
+    const client = createGeminiClient({ getKeys: () => ["k"], getModel: () => model, setModel: (m) => { model = m; }, fetchImpl, sleep: async () => {} });
+    return { client, urls, get model() { return model; }, set model(v: string) { model = v; } };
+  }
+  it("finds and caches a model on first use", async () => {
+    const t = withCache([listing("gemini-3.5-flash"), ok("hi"), ok("again")]);
+    expect(await t.client.generateText({ prompt: "x" })).toBe("hi");
+    expect(t.model).toBe("gemini-3.5-flash");
+    expect(t.urls[1]).toContain("gemini-3.5-flash:generateContent");
+    await t.client.generateText({ prompt: "y" });
+    expect(t.urls).toHaveLength(3); // no second listing
+  });
+  it("re-discovers once when a cached model has been retired", async () => {
+    const t = withCache([status(404), listing("gemini-4-flash"), ok("works")]);
+    t.model = "gemini-old-flash";
+    expect(await t.client.generateText({ prompt: "x" })).toBe("works");
+    expect(t.model).toBe("gemini-4-flash");
+  });
+  it("reports a bad key from the listing as an auth problem", async () => {
+    const t = withCache([status(400, "API key not valid")]);
+    await expect(t.client.generateText({ prompt: "x" })).rejects.toBeInstanceOf(GeminiError);
   });
 });

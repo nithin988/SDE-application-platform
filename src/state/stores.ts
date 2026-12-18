@@ -8,7 +8,8 @@ export const profileStore = createStore("profile", ProfileSchema, emptyProfile);
 export const SettingsSchema = z.object({
   /** One key per line (or comma separated). More than one enables rotation when a key hits its quota. */
   keys: z.string().default(""),
-  model: z.string().default("gemini-2.5-flash"),
+  /** Discovered from the key at first use; never typed by hand. */
+  model: z.string().default(""),
   /** Tailor new openings in the background as soon as the list loads. */
   auto: z.boolean().default(true),
 });

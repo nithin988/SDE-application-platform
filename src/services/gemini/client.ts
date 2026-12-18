@@ -10,16 +10,19 @@ export class GeminiError extends Error {
 }
 
 const MESSAGES: Record<number, [GeminiErrorCode, string]> = {
-  400: ["http", "Gemini rejected the request. Check the key and model."],
+  400: ["http", "Gemini rejected the request. Check the key."],
   401: ["auth", "Key not accepted."],
-  403: ["auth", "Key not allowed for this model."],
-  404: ["model", "Model not found. Check the model name in settings."],
+  403: ["auth", "Key not allowed."],
+  404: ["model", "Gemini could not find a usable model for this key."],
   429: ["quota", "Quota reached on every key. Wait a minute or add another key."],
 };
 
 export interface GeminiConfig {
   getKeys: () => string[];
+  /** Cached model name; empty means "not chosen yet". */
   getModel: () => string;
+  /** When given, the client discovers a working model from the key itself and caches it here. */
+  setModel?: (model: string) => void;
   fetchImpl?: typeof fetch;
   sleep?: (ms: number) => Promise<void>;
   endpoint?: string;
@@ -41,6 +44,25 @@ export interface GeminiClient {
 
 const ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models";
 
+interface ModelInfo { name: string; supportedGenerationMethods?: string[] }
+
+/**
+ * Chooses a text model from what the key can actually use, so no model name is hard-coded anywhere.
+ * Prefers stable over preview, the "flash" family (fast, generous free quota) over "pro", then the newest version.
+ */
+export function pickModel(models: ModelInfo[]): string | null {
+  const SKIP = /(embedding|tts|image|live|audio|robotics|computer-use|exp|learnlm|gemma|nano|banana|veo|lite|vision|aqa)/i;
+  const ranked = models
+    .filter((m) => m.supportedGenerationMethods?.includes("generateContent") && /^models\/gemini-/.test(m.name) && !SKIP.test(m.name))
+    .map((m) => {
+      const id = m.name.replace(/^models\//, "");
+      const v = /gemini-(\d+(?:\.\d+)?)/.exec(id);
+      return { id, version: v ? parseFloat(v[1]!) : 0, flash: /flash/.test(id), stable: !/(preview|-\d{2,3}$)/.test(id) };
+    })
+    .sort((a, b) => Number(b.flash) - Number(a.flash) || Number(b.stable) - Number(a.stable) || b.version - a.version || a.id.length - b.id.length);
+  return ranked[0]?.id ?? null;
+}
+
 /**
  * Thin, dependency-injected client. Responsibilities: key rotation on quota errors,
  * bounded retry with backoff, error taxonomy, and schema-validated JSON. No prompt knowledge lives here.
@@ -50,16 +72,31 @@ export function createGeminiClient(cfg: GeminiConfig): GeminiClient {
   const sleep = cfg.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
   let cursor = 0;
 
-  async function call(o: GenerateOptions, json: boolean): Promise<string> {
+  async function discoverModel(key: string): Promise<string> {
+    let res: Response;
+    try { res = await doFetch(`${cfg.endpoint ?? ENDPOINT}?pageSize=200`, { headers: { "x-goog-api-key": key } }); }
+    catch { throw new GeminiError("network", "Could not reach Gemini. Check your connection."); }
+    if (!res.ok) {
+      const [code, msg] = MESSAGES[res.status] ?? (["http", `Gemini error ${res.status}.`] as [GeminiErrorCode, string]);
+      throw new GeminiError(code === "model" ? "http" : code, msg);
+    }
+    const picked = pickModel(((await res.json()) as { models?: ModelInfo[] }).models ?? []);
+    if (!picked) throw new GeminiError("model", MESSAGES[404]![1]);
+    cfg.setModel?.(picked);
+    return picked;
+  }
+
+  async function call(o: GenerateOptions, json: boolean, rediscovered = false): Promise<string> {
     const keys = cfg.getKeys();
     if (!keys.length) throw new GeminiError("no_key", "Add your Gemini key first (top right).");
+    const model = cfg.getModel() || (cfg.setModel ? await discoverModel(keys[cursor % keys.length]!) : "");
     const body: Record<string, unknown> = {
       contents: [{ role: "user", parts: [{ text: o.prompt }] }],
       generationConfig: { temperature: o.temperature ?? 0.3, ...(json && !o.urlContext ? { responseMimeType: "application/json" } : {}) },
       ...(o.system ? { systemInstruction: { parts: [{ text: o.system }] } } : {}),
       ...(o.urlContext ? { tools: [{ url_context: {} }] } : {}),
     };
-    const url = `${cfg.endpoint ?? ENDPOINT}/${encodeURIComponent(cfg.getModel())}:generateContent`;
+    const url = `${cfg.endpoint ?? ENDPOINT}/${encodeURIComponent(model)}:generateContent`;
     let last: GeminiError | null = null;
 
     for (let attempt = 0; attempt < keys.length * 2 + 1; attempt++) {
@@ -81,6 +118,8 @@ export function createGeminiClient(cfg: GeminiConfig): GeminiClient {
       }
       if (!res.ok) {
         const [code, msg] = MESSAGES[res.status] ?? (["http", `Gemini error ${res.status}.`] as [GeminiErrorCode, string]);
+        // A cached model can be retired later. Forget it, find a current one from the key, and try once more.
+        if (res.status === 404 && cfg.setModel && !rediscovered) { cfg.setModel(""); return call(o, json, true); }
         let detail = "";
         try { detail = ((await res.json()) as { error?: { message?: string } }).error?.message ?? ""; } catch { /* body not JSON */ }
         throw new GeminiError(code, res.status === 404 || !detail ? msg : `${msg} ${detail.slice(0, 140)}`);
