@@ -12,7 +12,7 @@ export function readBack(paper: HTMLElement, resume: Resume): Resume {
   const summary = paper.querySelector("h2 + p");
   if (summary && out.summary) out.summary = t(summary);
 
-  const lists = [...paper.querySelectorAll("ul:not(.certs)")];
+  const lists = [...paper.querySelectorAll("ul")];
   let i = 0;
   for (const x of out.experience) x.bullets = items(lists[i++]) ?? x.bullets;
   for (const p of out.projects) p.bullets = items(lists[i++]) ?? p.bullets;

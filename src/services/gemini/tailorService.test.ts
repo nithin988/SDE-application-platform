@@ -5,7 +5,8 @@ import type { GeminiClient } from "./client";
 import { UnreadablePostingError, createTailorService } from "./tailorService";
 
 const analysis = { role_title: "SDE I", seniority: "entry", domain: "payments", must_have: ["React"], nice_to_have: [], themes: [], phrases: [], keywords: [{ term: "React", aliases: [], weight: 3, required: true }, { term: "Kubernetes", aliases: [], weight: 2, required: false }] };
-const draft = (summary: string) => ({ summary, skills: P.skills, experience: P.experience.map((e) => ({ company: e.company, title: e.title, bullets: e.bullets.slice(0, 2) })), projects: [], achievements: [], prep: [], talking_points: [] });
+// `text` becomes the first bullet of the newest role: the resume has no summary, so that is where claims land.
+const draft = (text: string) => ({ summary: "", skills: P.skills, experience: P.experience.map((e, i) => ({ company: e.company, title: e.title, bullets: i === 0 ? [text, ...e.bullets.slice(0, 1)] : e.bullets.slice(0, 2) })), projects: [], achievements: [], prep: [], talking_points: [] });
 
 function fakeClient(replies: unknown[], text = "posting text ".repeat(30)) {
   const prompts: string[] = [];
@@ -60,19 +61,19 @@ describe("tailor pipeline", () => {
   });
 
   it("runs one extra pass to add keywords the profile supports but the draft left off, and keeps the better draft", async () => {
-    const a = { ...analysis, keywords: [{ term: "Storybook", aliases: [], weight: 3, required: true }] };
-    const bare = { ...draft("Builds apps."), skills: [], projects: [] };
-    const { client, prompts } = fakeClient([a, bare, draft("Builds apps with Storybook.")]);
+    const a = { ...analysis, keywords: [{ term: "Firestore", aliases: [], weight: 3, required: true }] };
+    const bare = { ...draft("Builds apps."), skills: [] };
+    const { client, prompts } = fakeClient([a, bare, draft("Built apps on Firestore.")]);
     const r = await createTailorService(client).tailor(req);
     expect(client.generateJson).toHaveBeenCalledTimes(3);
-    expect(prompts[2]).toContain("Storybook");
-    expect(r.coverage.hit).toContain("Storybook");
+    expect(prompts[2]).toContain("Firestore");
+    expect(r.coverage.hit).toContain("Firestore");
   });
 
   it("keeps the first draft if the extra pass scores lower", async () => {
-    const a = { ...analysis, keywords: [{ term: "Storybook", aliases: [], weight: 3, required: true }, { term: "Postman", aliases: [], weight: 1, required: false }] };
-    const first = { ...draft("Uses Postman."), skills: [], projects: [], experience: P.experience.map((e) => ({ company: e.company, title: e.title, bullets: ["Used Postman for API tests."] })) };
-    const worse = { ...draft("Nothing relevant."), skills: [], projects: [], experience: P.experience.map((e) => ({ company: e.company, title: e.title, bullets: ["Did work."] })) };
+    const a = { ...analysis, keywords: [{ term: "Firestore", aliases: [], weight: 3, required: true }, { term: "Postman", aliases: [], weight: 1, required: false }] };
+    const first = { ...draft("Used Postman for API tests."), skills: [] };
+    const worse = { ...draft("Did work."), skills: [], experience: P.experience.map((e) => ({ company: e.company, title: e.title, bullets: ["Did work."] })) };
     const { client } = fakeClient([a, first, worse]);
     const r = await createTailorService(client).tailor(req);
     expect(r.coverage.hit).toContain("Postman");

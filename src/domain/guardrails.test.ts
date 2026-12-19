@@ -6,12 +6,23 @@ import { STARTER_PROFILE as P } from "./starter";
 
 const draft = (over: Partial<Draft> = {}): Draft =>
   DraftSchema.parse({
-    summary: "Engineer who cut cloud costs by 52%.",
     experience: P.experience.map((e) => ({ company: e.company, title: e.title, bullets: e.bullets.slice(0, 2) })),
     ...over,
   });
 
 describe("enforce", () => {
+  it("has no summary, always has two projects, and prints certifications first under Achievements", () => {
+    const r = enforce(draft({ projects: [] }), { ...P, certifications: ["MERN Stack Certification"] });
+    expect(r.summary).toBe("");
+    expect(r.projects.map((p) => p.name)).toEqual(P.projects.slice(0, 2).map((p) => p.name));
+    expect(r.achievements[0]).toBe("MERN Stack Certification");
+    expect(r.achievements).toContain(P.achievements[0]);
+  });
+  it("keeps the model's projects and tops up from the profile only when fewer than two", () => {
+    const r = enforce(draft({ projects: [{ name: "DSA Mastery", tech: "Python", bullets: ["Built a site."] }] }), P);
+    expect(r.projects.map((p) => p.name)).toEqual(["DSA Mastery", P.projects[0]!.name]);
+  });
+
   it("copies employer, title, location and dates from the profile, whatever the model wrote", () => {
     const d = draft({ experience: [{ company: "Kimaru.ai", title: "Lead Software Development Engineer", bullets: ["Did a thing."] }] });
     d.experience[0]!.company = "Kimaru.ai";
@@ -28,13 +39,13 @@ describe("enforce", () => {
   });
 
   it("flags a number that is not in the profile", () => {
-    const r = enforce(draft({ summary: "Improved throughput by 73%." }), P);
+    const r = enforce(draft({ experience: [{ company: P.experience[0]!.company, title: P.experience[0]!.title, bullets: ["Improved throughput by 73%."] }] }), P);
     expect(r.unverifiedNumbers).toContain("73%");
     expect(r.flags.join(" ")).toContain("73%");
   });
 
   it("does not flag numbers copied from the profile", () => {
-    const r = enforce(draft({ summary: "Cut cost by 52% and latency by 80%, 99.9% availability." }), P);
+    const r = enforce(draft({ experience: [{ company: P.experience[0]!.company, title: P.experience[0]!.title, bullets: ["Cut cost by 52% and latency by 80%, 99.9% availability."] }] }), P);
     expect(r.unverifiedNumbers).toEqual([]);
   });
 
@@ -45,7 +56,7 @@ describe("enforce", () => {
   });
 
   it("warns when a never-claim item appears", () => {
-    const r = enforce(draft({ summary: "Strong Kubernetes experience." }), { ...P, never: "Kubernetes\nRust" });
+    const r = enforce(draft({ experience: [{ company: P.experience[0]!.company, title: P.experience[0]!.title, bullets: ["Strong Kubernetes experience."] }] }), { ...P, never: "Kubernetes\nRust" });
     expect(r.flags.join(" ")).toContain("never-claim");
   });
 

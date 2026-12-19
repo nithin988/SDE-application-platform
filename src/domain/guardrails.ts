@@ -39,20 +39,29 @@ export function enforce(draft: Draft, profile: Profile): Resume {
     }
   }
 
-  const projects = draft.projects.map((p) => ({ name: p.name, tech: p.tech, bullets: p.bullets.filter(Boolean) }));
-  const achievements = draft.achievements.length ? draft.achievements : profile.achievements;
+  // 2. Projects are never left out: if the model returns fewer than two, fill from the profile (up to two in total).
+  const projects = draft.projects.map((p) => ({ name: p.name, tech: p.tech, bullets: p.bullets.filter(Boolean) })).filter((p) => p.name);
+  const want = Math.min(2, projects.length + profile.projects.filter((p) => !projects.some((d) => d.name === p.name)).length);
+  for (const p of profile.projects) {
+    if (projects.length >= want) break;
+    if (!projects.some((d) => d.name === p.name)) projects.push({ name: p.name, tech: p.tech, bullets: p.bullets.slice(0, 2) });
+  }
 
-  // 2. Numbers: any figure not present in the profile is flagged.
-  const bad = unverifiedNumbers([draft.summary, ...experience.flatMap((x) => x.bullets), ...projects.flatMap((p) => p.bullets)], profile);
+  // 3. Certifications are printed under Achievements, always, first.
+  const baseAch = draft.achievements.length ? draft.achievements : profile.achievements;
+  const achievements = [...new Set([...profile.certifications, ...baseAch].map((a) => a.trim()).filter(Boolean))];
+
+  // 4. Numbers: any figure not present in the profile is flagged.
+  const bad = unverifiedNumbers([...experience.flatMap((x) => x.bullets), ...projects.flatMap((p) => p.bullets)], profile);
   if (bad.length) flags.push(`Numbers not found in your profile: ${bad.join(", ")}. Check or remove before sending.`);
 
   const resume: Resume = {
-    contact: profile.contact, summary: draft.summary, skills: draft.skills, experience, projects,
-    education: profile.education, achievements, certifications: profile.certifications, prep: draft.prep, talkingPoints: draft.talking_points,
+    contact: profile.contact, summary: "", skills: draft.skills, experience, projects,
+    education: profile.education, achievements, certifications: [], prep: draft.prep, talkingPoints: draft.talking_points,
     flags, unverifiedNumbers: bad,
   };
 
-  // 3. Never-claim list.
+  // 5. Never-claim list.
   const body = JSON.stringify({ ...resume, flags: [] }).toLowerCase();
   for (const n of splitList(profile.never)) if (body.includes(n)) flags.push(`Mentions "${n}", which is on your never-claim list.`);
 

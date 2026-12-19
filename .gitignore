@@ -5,3 +5,6 @@ __pycache__/
 *.pyc
 .venv/
 .claude/
+
+# personal notes, never committed
+private/

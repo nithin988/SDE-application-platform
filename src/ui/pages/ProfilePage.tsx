@@ -37,6 +37,13 @@ export function ProfilePage() {
   const P = useStore(profileStore);
   const [importing, setImporting] = useState(false);
   const file = useRef<HTMLInputElement>(null);
+  const notesFile = useRef<HTMLInputElement>(null);
+  const loadNotes = async (e: ChangeEvent<HTMLInputElement>) => {
+    const f = e.target.files?.[0]; if (!f) return;
+    const text = await f.text();
+    update((p) => { p.facts = p.facts.trim() ? `${p.facts.trim()}\n\n${text}` : text; }); setEpoch((n) => n + 1);
+    toast("Notes added."); e.target.value = "";
+  };
   const [epoch, setEpoch] = useState(0); // remount the line editors after a bulk replace
   const replace = (p: Profile) => { profileStore.set(p); setEpoch((n) => n + 1); };
   const hasData = P.experience.length + P.projects.length + P.skills.length > 0;
@@ -64,6 +71,7 @@ export function ProfilePage() {
 
       <div className="stack">
         <Section title="Master notes" sub="Everything about you in one place. Paste your full resume, project write-ups, certifications, what you built with Claude, real numbers. The tailor picks what fits each opening. Use Import from text above to also fill the sections below from it.">
+          <div className="actions" style={{ margin: "0 0 10px" }}><button className="btn sm" onClick={() => notesFile.current?.click()}>Upload a .txt or .md file</button><input ref={notesFile} type="file" accept=".txt,.md,text/plain,text/markdown" hidden onChange={loadNotes} /></div>
           <textarea className="field" rows={10} aria-label="Master notes" placeholder="Paste anything true about your work here." value={P.facts} onChange={(e) => update((p) => { p.facts = e.target.value; })} />
         </Section>
         <Section title="Contact and summary" sub="Shown at the top of every resume.">

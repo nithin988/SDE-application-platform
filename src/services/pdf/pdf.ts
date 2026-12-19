@@ -56,7 +56,6 @@ export function layoutResume(doc: jsPDF, r: Resume, fs: number, dry: boolean): n
     font("italic"); twoCol(x.title, x.dates, "italic", "italic"); bullets(x.bullets);
   }
   if (r.projects.length) { heading("Projects"); r.projects.forEach((p) => { twoCol(p.name, p.tech); bullets(p.bullets); }); }
-  if ((r.certifications ?? []).length) { heading("Certifications"); bullets(r.certifications); }
   heading("Education");
   for (const e of r.education) { twoCol(e.school, e.dates); font(); wrap(e.degree, CW).forEach((l) => { put(l, ml, y); y += lh; }); }
   if (r.achievements.length) { heading("Achievements"); bullets(r.achievements); }
@@ -86,10 +85,9 @@ export async function downloadPdf(r: Resume, company: string): Promise<BuiltPdf>
 }
 
 export function resumeAsPlainText(r: Resume): string {
-  const L = [r.contact.name, contactLine(r.contact), "", "SUMMARY", r.summary, "", "SKILLS", ...r.skills.map((s) => `${s.label}: ${s.items}`), "", "EXPERIENCE"];
+  const L = [r.contact.name, contactLine(r.contact), "", "SKILLS", ...r.skills.map((s) => `${s.label}: ${s.items}`), "", "EXPERIENCE"];
   r.experience.forEach((x) => { L.push(`${x.title}, ${x.company} (${x.dates})`, ...x.bullets.map((b) => "- " + b), ""); });
   L.push("PROJECTS"); r.projects.forEach((p) => L.push(`${p.name} | ${p.tech}`, ...p.bullets.map((b) => "- " + b)));
-  if ((r.certifications ?? []).length) L.push("", "CERTIFICATIONS", ...r.certifications.map((c) => "- " + c));
   L.push("", "EDUCATION", ...r.education.map((e) => `${e.school}, ${e.degree} (${e.dates})`), "", "ACHIEVEMENTS", ...r.achievements.map((a) => "- " + a));
   return L.join("\n");
 }

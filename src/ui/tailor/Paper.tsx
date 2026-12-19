@@ -55,7 +55,6 @@ export const Paper = memo(forwardRef<PaperHandle, PaperProps>(function Paper({ r
       {r.projects.length > 0 && <><h2>Projects</h2>{r.projects.map((p, i) => (
         <div key={i}><div className="ln"><b>{p.name}</b><i>{p.tech}</i></div><ul>{p.bullets.map((b, j) => <li key={j}>{b}</li>)}</ul></div>
       ))}</>}
-      {(r.certifications ?? []).length > 0 && <><h2>Certifications</h2><ul className="certs">{r.certifications.map((c, i) => <li key={i}>{c}</li>)}</ul></>}
       <h2>Education</h2>
       {r.education.map((e, i) => <div key={i}><div className="ln"><b>{e.school}</b><i>{e.dates}</i></div><p>{e.degree}</p></div>)}
       {r.achievements.length > 0 && <><h2>Achievements</h2><ul>{r.achievements.map((a, i) => <li key={i}>{a}</li>)}</ul></>}

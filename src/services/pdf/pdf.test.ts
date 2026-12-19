@@ -6,7 +6,6 @@ import { buildPdf, pdfFileName, toPdfText } from "./pdf";
 
 const resume = enforce(
   DraftSchema.parse({
-    summary: "Software Development Engineer with React, TypeScript and AWS experience.",
     skills: P.skills,
     experience: P.experience.map((e) => ({ company: e.company, title: e.title, bullets: e.bullets })),
     projects: P.projects.map((p) => ({ name: p.name, tech: p.tech, bullets: p.bullets })),

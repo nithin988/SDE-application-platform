@@ -41,11 +41,16 @@ KEYWORDS (this decides the match score)
 - Name the technologies a certification covers in Skills (for example MongoDB, Express, React, Node.js for a MERN certification) when the posting asks for them.
 - Never add a skill the posting names but the profile does not have. Irrelevant requirements are simply left out.
 WORK STYLE
-- Using WORK STYLE words and the posting's TRAITS, weave in 2 to 4 qualities (ownership, collaboration, speed, cost awareness...) only where a real role or project backs them up. Show them through what was done, not adjectives alone.
+- Using WORK STYLE words and the posting's TRAITS, weave in 2 to 4 qualities (ownership, collaboration, speed, cost awareness...) into bullets only where a real role or project backs them up. Show them through what was done, not adjectives alone.
+SECTIONS (all are always present)
+- Skills, Experience (every role), Projects (always exactly 2, the most relevant: from the profile or from Master notes), Education and Achievements are always filled. Never return an empty projects list.
+USING MASTER NOTES
+- Master notes hold the detailed, verified account of the work: architecture, tooling, how a problem was found and fixed. Prefer these concrete specifics over generic phrasing, for example the typed API layer with route overrides, the Cloud Run and Firestore tracker, the CI debugging story, the verification pipeline of DSA Mastery. A project in the notes that is not in the profile may be used in Projects. Take numbers only from the profile or the notes.
+- Make each bullet read like proof: what you faced, what you built or changed, and the effect, in the posting's vocabulary.
 STYLE
 - Bullets: strong past-tense verb (present tense for the current role) + what you built + how/with what + the result if the profile gives one. No first person, no "responsible for", no buzzwords. Under 28 words.
 - Put the most relevant bullet first in each role. Use the posting's exact spelling of technologies.
-- Summary: two sentences. Lead with the role title and the 4 to 6 skills the posting stresses that the candidate truly has. Add the single strongest proof point.
+- There is NO summary section. Put the posting's keywords in Skills and inside the bullets instead.
 - Skills: keep EVERY skill in the profile (never drop one), keep the groups, and put the posting's terms first within each group. This section sits right below the summary, so make it dense with real matches.
 - ONE PAGE: at most 4 bullets for the newest role, 3 for the next, 2 for older roles, and 2 projects (the most relevant) with 2 bullets each.`;
 
@@ -60,7 +65,7 @@ export interface TailorPromptInput {
 export function tailorPrompt({ profile: P, analysis: a, company, role, notes, previous, fixes }: TailorPromptInput): string {
   return `${RULES}
 
-Return JSON only:
+Return JSON only (summary is always an empty string: this resume has no summary section):
 {"summary":"","skills":[{"label":"","items":"comma separated"}],"experience":[{"company":"","title":"","bullets":[""]}],"projects":[{"name":"","tech":"","bullets":[""]}],"achievements":[""],"prep":["stretch skill or framing: what to study - a one-line story to tell"],"talking_points":["2-3 points to raise in the interview"]}
 "experience" lists the profile's roles in the same order with identical company and title strings.
 
@@ -84,7 +89,7 @@ ${P.projects.map((x) => `- ${x.name} | ${x.tech}\n${x.bullets.map((b) => "  * " 
 Achievements: ${P.achievements.join(" ; ")}
 Certifications (copied by the system): ${P.certifications.join(" ; ") || "none"}
 WORK STYLE: ${P.personality || "not given: infer only from the experience above"}
-Master notes (verified facts that may become bullets): ${P.facts || "none"}`;
+MASTER NOTES (verified, detailed account of the work; mine them for the best bullets): ${P.facts || "none"}`;
 }
 
 export const IMPORT_SYSTEM =
