@@ -48,7 +48,7 @@ export function enforce(draft: Draft, profile: Profile): Resume {
 
   const resume: Resume = {
     contact: profile.contact, summary: draft.summary, skills: draft.skills, experience, projects,
-    education: profile.education, achievements, prep: draft.prep, talkingPoints: draft.talking_points,
+    education: profile.education, achievements, certifications: profile.certifications, prep: draft.prep, talkingPoints: draft.talking_points,
     flags, unverifiedNumbers: bad,
   };
 

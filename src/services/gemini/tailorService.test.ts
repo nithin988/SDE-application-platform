@@ -58,4 +58,23 @@ describe("tailor pipeline", () => {
     expect(second.client.generateJson).toHaveBeenCalledTimes(1);
     expect(second.prompts[0]).toContain("add Docker");
   });
+
+  it("runs one extra pass to add keywords the profile supports but the draft left off, and keeps the better draft", async () => {
+    const a = { ...analysis, keywords: [{ term: "Storybook", aliases: [], weight: 3, required: true }] };
+    const bare = { ...draft("Builds apps."), skills: [], projects: [] };
+    const { client, prompts } = fakeClient([a, bare, draft("Builds apps with Storybook.")]);
+    const r = await createTailorService(client).tailor(req);
+    expect(client.generateJson).toHaveBeenCalledTimes(3);
+    expect(prompts[2]).toContain("Storybook");
+    expect(r.coverage.hit).toContain("Storybook");
+  });
+
+  it("keeps the first draft if the extra pass scores lower", async () => {
+    const a = { ...analysis, keywords: [{ term: "Storybook", aliases: [], weight: 3, required: true }, { term: "Postman", aliases: [], weight: 1, required: false }] };
+    const first = { ...draft("Uses Postman."), skills: [], projects: [], experience: P.experience.map((e) => ({ company: e.company, title: e.title, bullets: ["Used Postman for API tests."] })) };
+    const worse = { ...draft("Nothing relevant."), skills: [], projects: [], experience: P.experience.map((e) => ({ company: e.company, title: e.title, bullets: ["Did work."] })) };
+    const { client } = fakeClient([a, first, worse]);
+    const r = await createTailorService(client).tailor(req);
+    expect(r.coverage.hit).toContain("Postman");
+  });
 });

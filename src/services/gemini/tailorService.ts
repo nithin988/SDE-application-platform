@@ -54,8 +54,18 @@ export function createTailorService(client: GeminiClient) {
         req.profile,
       );
     }
+    let cov = coverage(analysis, resume, req.profile);
+    // Keywords the profile supports but the draft left off: one more pass to work them in, kept only if it scores higher.
+    if (!req.improve && cov.omitted.length) {
+      const retry = enforce(
+        await client.generateJson(DraftSchema, { system: TAILOR_SYSTEM, prompt: tailorPrompt({ ...base, previous: resume, fixes: `Work these in where your profile truthfully supports them, never invent: ${cov.omitted.join(", ")}` }) }),
+        req.profile,
+      );
+      const better = coverage(analysis, retry, req.profile);
+      if (better.score >= cov.score && retry.unverifiedNumbers.length <= resume.unverifiedNumbers.length) { resume = retry; cov = better; }
+    }
     step("done");
-    return { key: req.key, at: Date.now(), company: req.company, role: req.role, url: req.url, jd, notes: req.notes, analysis, resume, coverage: coverage(analysis, resume, req.profile) };
+    return { key: req.key, at: Date.now(), company: req.company, role: req.role, url: req.url, jd, notes: req.notes, analysis, resume, coverage: cov };
   }
 
   async function importProfile(text: string): Promise<Profile> {

@@ -44,6 +44,11 @@ export function layoutResume(doc: jsPDF, r: Resume, fs: number, dry: boolean): n
   font("normal", fs * 0.92); wrap(contactLine(r.contact), CW).forEach((l) => { put(l, w / 2, y + 2, { align: "center" }); y += lh; });
 
   if (r.summary) { heading("Summary"); font(); wrap(r.summary, CW).forEach((l) => { put(l, ml, y); y += lh; }); }
+  heading("Technical Skills");
+  for (const s of r.skills) {
+    font("bold"); const label = `${toPdfText(s.label)}:`; const lw = Math.max(doc.getTextWidth(label) + 6, 92);
+    wrap(s.items, CW - lw).forEach((line, i) => { if (i === 0) { font("bold"); put(label, ml, y); } font(); put(line, ml + lw, y); y += lh; });
+  }
   heading("Experience");
   let last = "";
   for (const x of r.experience) {
@@ -51,11 +56,7 @@ export function layoutResume(doc: jsPDF, r: Resume, fs: number, dry: boolean): n
     font("italic"); twoCol(x.title, x.dates, "italic", "italic"); bullets(x.bullets);
   }
   if (r.projects.length) { heading("Projects"); r.projects.forEach((p) => { twoCol(p.name, p.tech); bullets(p.bullets); }); }
-  heading("Technical Skills");
-  for (const s of r.skills) {
-    font("bold"); const label = `${toPdfText(s.label)}:`; const lw = Math.max(doc.getTextWidth(label) + 6, 92);
-    wrap(s.items, CW - lw).forEach((line, i) => { if (i === 0) { font("bold"); put(label, ml, y); } font(); put(line, ml + lw, y); y += lh; });
-  }
+  if ((r.certifications ?? []).length) { heading("Certifications"); bullets(r.certifications); }
   heading("Education");
   for (const e of r.education) { twoCol(e.school, e.dates); font(); wrap(e.degree, CW).forEach((l) => { put(l, ml, y); y += lh; }); }
   if (r.achievements.length) { heading("Achievements"); bullets(r.achievements); }
@@ -85,9 +86,10 @@ export async function downloadPdf(r: Resume, company: string): Promise<BuiltPdf>
 }
 
 export function resumeAsPlainText(r: Resume): string {
-  const L = [r.contact.name, contactLine(r.contact), "", "SUMMARY", r.summary, "", "EXPERIENCE"];
+  const L = [r.contact.name, contactLine(r.contact), "", "SUMMARY", r.summary, "", "SKILLS", ...r.skills.map((s) => `${s.label}: ${s.items}`), "", "EXPERIENCE"];
   r.experience.forEach((x) => { L.push(`${x.title}, ${x.company} (${x.dates})`, ...x.bullets.map((b) => "- " + b), ""); });
   L.push("PROJECTS"); r.projects.forEach((p) => L.push(`${p.name} | ${p.tech}`, ...p.bullets.map((b) => "- " + b)));
-  L.push("", "SKILLS", ...r.skills.map((s) => `${s.label}: ${s.items}`), "", "EDUCATION", ...r.education.map((e) => `${e.school}, ${e.degree} (${e.dates})`), "", "ACHIEVEMENTS", ...r.achievements.map((a) => "- " + a));
+  if ((r.certifications ?? []).length) L.push("", "CERTIFICATIONS", ...r.certifications.map((c) => "- " + c));
+  L.push("", "EDUCATION", ...r.education.map((e) => `${e.school}, ${e.degree} (${e.dates})`), "", "ACHIEVEMENTS", ...r.achievements.map((a) => "- " + a));
   return L.join("\n");
 }

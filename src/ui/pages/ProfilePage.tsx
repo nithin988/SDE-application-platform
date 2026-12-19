@@ -63,6 +63,9 @@ export function ProfilePage() {
       </div>
 
       <div className="stack">
+        <Section title="Master notes" sub="Everything about you in one place. Paste your full resume, project write-ups, certifications, what you built with Claude, real numbers. The tailor picks what fits each opening. Use Import from text above to also fill the sections below from it.">
+          <textarea className="field" rows={10} aria-label="Master notes" placeholder="Paste anything true about your work here." value={P.facts} onChange={(e) => update((p) => { p.facts = e.target.value; })} />
+        </Section>
         <Section title="Contact and summary" sub="Shown at the top of every resume.">
           <div className="row3">
             <Text label="Full name" value={P.contact.name} onChange={(v) => update((p) => { p.contact.name = v; })} />
@@ -108,12 +111,13 @@ export function ProfilePage() {
             </Entry>))}
         </Section>
 
-        <Section title="Education and achievements" action={<button className="btn sm" onClick={() => update((p) => { p.education.push({ school: "", degree: "", dates: "" }); })}>+ School</button>}>
+        <Section title="Education, certifications and achievements" action={<button className="btn sm" onClick={() => update((p) => { p.education.push({ school: "", degree: "", dates: "" }); })}>+ School</button>}>
           {P.education.map((x, i) => (
             <Entry key={i} label={`School ${i + 1}`} onRemove={() => update((p) => { p.education.splice(i, 1); })}>
               <div className="row2"><Text label="School" value={x.school} onChange={(v) => update((p) => { p.education[i]!.school = v; })} /><Text label="Dates" value={x.dates} onChange={(v) => update((p) => { p.education[i]!.dates = v; })} /></div>
               <Text label="Degree and grade" value={x.degree} onChange={(v) => update((p) => { p.education[i]!.degree = v; })} />
             </Entry>))}
+          <div style={{ marginTop: 12 }}><Lines label="Certifications" hint="One per line, for example the MERN stack certification. Always printed on the resume." rows={3} value={P.certifications} onChange={(v) => update((p) => { p.certifications = v; })} /></div>
           <div style={{ marginTop: 12 }}><Lines label="Achievements" hint="One per line." rows={3} value={P.achievements} onChange={(v) => update((p) => { p.achievements = v; })} /></div>
         </Section>
 
@@ -121,7 +125,7 @@ export function ProfilePage() {
           <div className="stack" style={{ gap: 12 }}>
             <label className="f">Stretch skills <span className="h">Things you have touched and can learn fast. The tailor may list them when a job asks, and flags each for you to study.</span><textarea className="field" rows={3} value={P.stretch} onChange={(e) => update((p) => { p.stretch = e.target.value; })} /></label>
             <label className="f">Never claim <span className="h">Things you do not have. These never appear on any resume.</span><textarea className="field" rows={3} value={P.never} onChange={(e) => update((p) => { p.never = e.target.value; })} /></label>
-            <label className="f">Extra facts bank <span className="h">Work not on your resume: things built with Claude, side tasks, numbers. The tailor can swap these in when they fit a job better.</span><textarea className="field" rows={6} value={P.facts} onChange={(e) => update((p) => { p.facts = e.target.value; })} /></label>
+            <label className="f">Work style <span className="h">Words for how you work: ownership, speed, talking to clients, cost awareness. The tailor uses a few where your real work backs them up, and only when the job values them.</span><textarea className="field" rows={3} value={P.personality} onChange={(e) => update((p) => { p.personality = e.target.value; })} /></label>
           </div>
         </Section>
       </div>

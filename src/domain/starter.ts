@@ -48,5 +48,7 @@ export const STARTER_PROFILE: Profile = {
     "Earned 5+ LeetCode badges, including the 50-day and 100-day consistency badges, through sustained problem-solving practice.",
     "Ranked in the Top 10 among competing teams at the VIT-AP National Hackathon 2022.",
   ],
+  certifications: ["MERN Stack Certification (MongoDB, Express.js, React, Node.js)"],
+  personality: "Ownership of work from design to launch; cost- and performance-minded; works directly with founders and clients; picks up new stacks quickly.",
   stretch: "", never: "", facts: "",
 };

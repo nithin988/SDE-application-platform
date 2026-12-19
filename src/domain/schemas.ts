@@ -27,11 +27,14 @@ export const ProfileSchema = z.object({
   projects: list(ProjectSchema),
   education: list(EducationSchema),
   achievements: list(z.string()),
+  certifications: list(z.string()),
+  /** Words for how the candidate works (ownership, ...). The tailor may use them where real work backs them up. */
+  personality: text,
   /** Skills the candidate has touched; the tailor may list them when a posting asks, and must flag them. */
   stretch: text,
   /** Skills the candidate does not have; must never appear on a resume. */
   never: text,
-  /** Work not on the master resume that the tailor may draw bullets from. */
+  /** Master notes: anything verified that is not in the sections above (full resume text, project write-ups, numbers). */
   facts: text,
 });
 
@@ -58,6 +61,10 @@ export const KeywordSchema = z.object({
 export const AnalysisSchema = z.object({
   role_title: text, seniority: text, domain: text, must_have: list(z.string()), nice_to_have: list(z.string()),
   keywords: list(KeywordSchema), themes: list(z.string()), phrases: list(z.string()),
+  /** What the day-to-day work mostly is: frontend, backend, fullstack, devops, data, mobile or general. */
+  focus: text,
+  /** Working-style qualities the posting values (ownership, collaboration...). */
+  traits: list(z.string()),
 });
 export const DraftSchema = z.object({
   summary: text,
@@ -78,6 +85,7 @@ export const ResumeSchema = z.object({
   projects: list(z.object({ name: text, tech: text, bullets: list(z.string()) })),
   education: list(EducationSchema),
   achievements: list(z.string()),
+  certifications: list(z.string()),
   prep: list(z.string()),
   talkingPoints: list(z.string()),
   /** Human-readable warnings produced by the guardrails. */
