@@ -53,7 +53,7 @@ export function Nav({ onSettings }: { onSettings: () => void }) {
     <>
       <header className={`nav${scrolled ? " scrolled" : ""}`}>
         <div className="nav-in">
-          <NavLink to="/openings" className="brand" viewTransition><Logo />Fitted</NavLink>
+          <NavLink to="/openings" className="brand" viewTransition><Logo />Aptly</NavLink>
           <div className="seg navtabs" ref={topRef} role="navigation" aria-label="Pages">{links("")}</div>
           <span className={`nav-title${titleOn ? " on" : ""}`} aria-hidden="true">{title}</span>
           <button className="keybtn" type="button" onClick={onSettings}><span className={`dot${hasKey ? " ok" : ""}`} />{hasKey ? "Gemini on" : "Add Gemini key"}</button>

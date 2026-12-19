@@ -47,6 +47,11 @@ SECTIONS (all are always present)
 USING MASTER NOTES
 - Master notes hold the detailed, verified account of the work: architecture, tooling, how a problem was found and fixed. Prefer these concrete specifics over generic phrasing, for example the typed API layer with route overrides, the Cloud Run and Firestore tracker, the CI debugging story, the verification pipeline of DSA Mastery. A project in the notes that is not in the profile may be used in Projects. Take numbers only from the profile or the notes.
 - Make each bullet read like proof: what you faced, what you built or changed, and the effect, in the posting's vocabulary.
+FRAMING (what recruiters and parsers reward)
+- Open every bullet with a different strong past-tense verb (Built, Designed, Reduced, Led, Migrated, Automated, Integrated...); current role in present tense. Never start two bullets of one role with the same verb, and never with "Responsible for", "Helped", "Worked on" or "Assisted".
+- One idea per bullet: action, then the tool or method, then the effect. Keep every number exactly as in the profile.
+- Reuse the posting's own noun phrases verbatim wherever they are true (for example "REST APIs", "distributed systems", "CI/CD pipelines").
+- Keep Skills group labels plain: Languages, Frontend, Backend & Data, Cloud & DevOps, Tools, Core Concepts.
 STYLE
 - Bullets: strong past-tense verb (present tense for the current role) + what you built + how/with what + the result if the profile gives one. No first person, no "responsible for", no buzzwords. Under 28 words.
 - Put the most relevant bullet first in each role. Use the posting's exact spelling of technologies.

@@ -1,4 +1,4 @@
-/* Fitted design system: tokens, iOS-style surfaces and motion. */
+/* Aptly design system: tokens, iOS-style surfaces and motion. */
 :root{
   --bg:#eceee9; --card:#fcfdfb; --ink:#121613; --muted:#5d665e; --line:rgba(30,48,34,.14); --fill:rgba(80,104,84,.11); --fill2:rgba(80,104,84,.19);
   --wash:radial-gradient(800px 380px at 8% -120px,rgba(226,72,31,.09),transparent 70%),radial-gradient(700px 360px at 100% -80px,rgba(90,130,98,.16),transparent 70%);
@@ -210,3 +210,8 @@ footer.foot{margin:44px 0 20px;color:var(--muted);font-size:13px}
 .howto{background:var(--fill);border-radius:14px;padding:14px 16px;display:grid;gap:8px;font-size:14px;line-height:1.45}
 .howto ol{margin:0;padding-left:20px;display:grid;gap:5px}.howto a{color:var(--accent);font-weight:600}
 .howto code{font:600 12.5px var(--mono);background:var(--fill2);padding:1px 6px;border-radius:6px}.howto small{color:var(--muted);font-size:13px}
+.ats{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.ats li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.35}
+.ats li>span{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--sans)}
+.ats li.ok>span{background:var(--green-bg);color:var(--green)}.ats li.warn>span{background:var(--amber-bg);color:var(--amber)}
+.ats small{display:block;color:var(--muted);font-size:13px;margin-top:1px}

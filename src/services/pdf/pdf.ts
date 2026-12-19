@@ -17,8 +17,9 @@ export const toPdfText = (t: string) =>
   t.replace(/[\u2010-\u2012]/g, "-").replace(/\u2192/g, "->").replace(/[^\x20-\x7E\u00A0-\u00FF\u2013\u2014\u2018\u2019\u201C\u201D\u2022\u2026]/g, "");
 
 const strip = (u: string) => u.replace(/^https?:\/\//, "").replace(/\/$/, "");
-export const contactLine = (c: Resume["contact"]) =>
-  [c.phone, c.email, c.linkedin && strip(c.linkedin), c.github && strip(c.github), c.portfolio && strip(c.portfolio), c.location].filter(Boolean).join("  |  ");
+export const contactItems = (c: Resume["contact"]) =>
+  [c.phone, c.email, c.linkedin && strip(c.linkedin), c.github && strip(c.github), c.portfolio && strip(c.portfolio), c.location].filter(Boolean) as string[];
+export const contactLine = (c: Resume["contact"]) => contactItems(c).join("  |  ");
 
 /** Draws (or, when `dry`, only measures) the resume. Returns the y position after the last line. */
 export function layoutResume(doc: jsPDF, r: Resume, fs: number, dry: boolean): number {
@@ -41,12 +42,24 @@ export function layoutResume(doc: jsPDF, r: Resume, fs: number, dry: boolean): n
   const bullets = (bs: string[]) => bs.forEach((b) => { font(); wrap(b, CW - 14).forEach((line, i) => { if (i === 0) put("\u2022", ml + 3, y); put(line, ml + 14, y); y += lh; }); y += fs * 0.08; });
 
   font("bold", fs * 1.95); put(r.contact.name, w / 2, y + fs * 1.3, { align: "center" }); y += fs * 1.95 + 4;
-  font("normal", fs * 0.92); wrap(contactLine(r.contact), CW).forEach((l) => { put(l, w / 2, y + 2, { align: "center" }); y += lh; });
+  // Contact items break only between items, never inside one, so a parser never sees a dangling "|" or a split location.
+  font("normal", fs * 0.92);
+  const sep = "  |  "; const items = contactItems(r.contact);
+  const wd = (a: string[]) => doc.getTextWidth(toPdfText(a.join(sep)));
+  let rows = [items.join(sep)];
+  if (wd(items) > CW) {
+    // Too wide for one row: split into two rows of similar length rather than leaving one item alone.
+    let best = 1, bestW = Infinity;
+    for (let k = 1; k < items.length; k++) { const m = Math.max(wd(items.slice(0, k)), wd(items.slice(k))); if (m < bestW) { bestW = m; best = k; } }
+    rows = [items.slice(0, best).join(sep), items.slice(best).join(sep)];
+  }
+  rows.forEach((l) => { put(l, w / 2, y + 2, { align: "center" }); y += lh; });
 
   if (r.summary) { heading("Summary"); font(); wrap(r.summary, CW).forEach((l) => { put(l, ml, y); y += lh; }); }
   heading("Technical Skills");
   for (const s of r.skills) {
-    font("bold"); const label = `${toPdfText(s.label)}:`; const lw = Math.max(doc.getTextWidth(label) + 6, 92);
+    // Items follow the label closely so text extraction keeps "Label: items" on one line.
+    font("bold"); const label = `${toPdfText(s.label)}:`; const lw = doc.getTextWidth(label) + 5;
     wrap(s.items, CW - lw).forEach((line, i) => { if (i === 0) { font("bold"); put(label, ml, y); } font(); put(line, ml + lw, y); y += lh; });
   }
   heading("Experience");

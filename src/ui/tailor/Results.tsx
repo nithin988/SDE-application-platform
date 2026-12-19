@@ -1,3 +1,4 @@
+import { atsReport } from "@/domain/ats";
 import { useEffect, useRef, useState } from "react";
 import type { TailorResult } from "@/domain/schemas";
 import { prefersReducedMotion } from "@/ui/components/primitives";
@@ -36,7 +37,9 @@ export function Insights({ result }: { result: TailorResult }) {
   const ref = useRef<HTMLElement>(null);
   return (
     <section className="panel" ref={ref}>
-      <h2>What to know before you apply</h2>
+      <h2>ATS check</h2>
+      <ul className="ats">{atsReport(r, c, a).map((x) => <li key={x.label} className={x.ok ? "ok" : "warn"}><span aria-hidden>{x.ok ? "\u2713" : "!"}</span><div><b>{x.label}</b>{x.detail && <small>{x.detail}</small>}</div></li>)}</ul>
+      <h2 style={{ marginTop: 22 }}>What to know before you apply</h2>
       {r.flags.length > 0 && <div className="note" style={{ margin: "10px 0" }}>{r.flags.map((f, i) => <div key={i}>{f}</div>)}</div>}
       {c.hit.length > 0 && <><div className="lbl">On the resume</div><Tags items={c.hit} tone="hit" /></>}
       {c.omitted.length > 0 && <><div className="lbl">In your profile, left off this resume</div><Tags items={c.omitted} tone="miss" /></>}

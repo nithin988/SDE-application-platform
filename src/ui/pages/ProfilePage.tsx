@@ -55,7 +55,7 @@ export function ProfilePage() {
   };
   const backup = () => {
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(P, null, 2)], { type: "application/json" }));
-    a.download = "fitted-profile.json"; a.click(); URL.revokeObjectURL(a.href); toast("Backup downloaded. Keep it out of public repos.");
+    a.download = "aptly-profile.json"; a.click(); URL.revokeObjectURL(a.href); toast("Backup downloaded. Keep it out of public repos.");
   };
 
   return (

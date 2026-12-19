@@ -1,4 +1,4 @@
-# Fitted
+# Aptly
 
 A job-search workspace: a daily radar of entry-level SDE openings, a directory of top India tech careers pages, and an AI resume tailor that turns one master profile into a one-page, ATS-friendly PDF for any posting.
 

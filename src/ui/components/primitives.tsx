@@ -23,7 +23,7 @@ export function LargeTitle({ title, children }: { title: string; children?: Reac
 export const haptic = (ms = 8) => { try { navigator.vibrate?.(ms); } catch { /* unsupported */ } };
 export const prefersReducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Fitted mark: two lines of text and one accent bar being fitted in. */
+/** Aptly mark: two lines of text and one accent bar being fitted in. */
 export function Logo({ size = 26 }: { size?: number }) {
   return (
     <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden="true">
