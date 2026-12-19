@@ -38,8 +38,9 @@ describe("coverage", () => {
   });
   it("does not match substrings (java vs javascript)", () => {
     const a = AnalysisSchema.parse({ keywords: [{ term: "Java", aliases: [], weight: 1 }] });
-    const r = enforce(DraftSchema.parse({ skills: [{ label: "L", items: "JavaScript" }] }), { ...P, skills: [{ label: "L", items: "JavaScript" }], experience: [] });
-    expect(coverage(a, r, { ...P, skills: [{ label: "L", items: "JavaScript" }], experience: [], projects: [], achievements: [], summary: "", facts: "", stretch: "" }).hit).toEqual([]);
+    const only = { ...P, skills: [{ label: "L", items: "JavaScript" }], experience: [], projects: [], achievements: [], certifications: [], summary: "", facts: "", stretch: "" };
+    const r = enforce(DraftSchema.parse({ skills: [{ label: "L", items: "JavaScript" }] }), only);
+    expect(coverage(a, r, only).hit).toEqual([]);
   });
   it("is 0 for an analysis with no keywords instead of NaN", () => {
     expect(coverage(AnalysisSchema.parse({}), resume, P).score).toBe(0);

@@ -29,8 +29,16 @@ export const STARTER_PROFILE: Profile = {
       "Automated backend API validation with 10+ Postman test suites, reducing manual QA effort by 25%.",
       "Built reusable React and Material UI components, establishing a shared UI library across 3 core product modules.",
     ] },
+    { company: "CodeAlpha", title: "Web Development Intern", location: "Remote", dates: "Jul 2023 \u2013 Aug 2023", bullets: [
+      "Built a state-persistent, multi-page survey application with distributed backend integration, achieving 99% data accuracy and reliability.",
+      "Deployed a streaming-platform interface on WordPress and tuned the theme for production-grade performance.",
+    ] },
   ],
   projects: [
+    { name: "DSA Mastery \u00B7 Interactive DSA Learning Site", tech: "Python, JavaScript, Java, GitHub Pages", link: "github.com/nithin988/dsa-mastery", bullets: [
+      "Built a Python static-site generator for 19 data-structure and algorithm topics, with step-by-step algorithm animations, Java and Python solutions and curated LeetCode problem ladders.",
+      "Wrote an automated verification pipeline that compiles every Java snippet, runs Python and Java test cases and checks for dead code before each publish.",
+    ] },
     { name: "Decentralized Real-Time Web3 Application", tech: "React, Node.js, WebSocket, Solidity", link: "", bullets: [
       "Architected a blockchain application with Solidity smart contracts for secure on-chain transactions and MetaMask-based authentication.",
       "Designed a low-latency WebSocket layer that synchronizes state across concurrent user sessions in real time.",
